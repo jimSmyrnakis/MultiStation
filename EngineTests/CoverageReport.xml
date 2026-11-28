@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<coverage line-rate="0.84289276807980051" branch-rate="0" complexity="0" branches-covered="0" branches-valid="0" timestamp="1793480693" lines-covered="338" lines-valid="401" version="0">
+<coverage line-rate="0.84289276807980051" branch-rate="0" complexity="0" branches-covered="0" branches-valid="0" timestamp="1794061681" lines-covered="338" lines-valid="401" version="0">
   <sources>
     <source>C:</source>
   </sources>
   <packages>
-    <package name="C:\Users\User\Desktop\Projects\MultiStation\EngineTests\Tests\Debug\Win32\EngineTests.exe" line-rate="0.84289276807980051" branch-rate="0" complexity="0">
+    <package name="C:\Users\User\Desktop\Projects\MultiStation\EngineTests\Tests\Debug\x64\EngineTests.exe" line-rate="0.84289276807980051" branch-rate="0" complexity="0">
       <classes>
         <class name="CentralStorageManager.cpp" filename="Users\User\Desktop\Projects\MultiStation\ECS\Source\ECSRegistry\CentralStorageManager.cpp" line-rate="0.74576271186440679" branch-rate="0" complexity="0">
           <methods/>

@@ -3,6 +3,7 @@
 #include <vector>
 #include <type_traits>
 #include <Platform.hpp>
+#include <span>
 /**
  * @file SystemManager.hpp
  * @author Dimitris Smyrnakis
@@ -153,6 +154,9 @@ namespace MultiStation{
 		 * @warning Do not call from module or system callbacks.
 		 */
 		void FiniModules(void) noexcept;
+
+
+		std::span<ISystemModule*> GetModules(void) noexcept;
 
 
 	public: // Scene Callbacks

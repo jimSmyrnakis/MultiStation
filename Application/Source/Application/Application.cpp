@@ -54,7 +54,9 @@ namespace MultiStation {
 		PushOverlay(m_ImGuiLayer);
 
 		
+		SetUp(m_engine);
 
+		m_engine.Init();
 	}
 
 	void Application::Run(void) noexcept {
@@ -92,7 +94,7 @@ namespace MultiStation {
 		
 		
 		
-		
+		m_engine.Fini();
 
 	}
 

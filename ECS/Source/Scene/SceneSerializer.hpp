@@ -1,5 +1,5 @@
 #pragma once
-#include "../Serialization/Registry/SerializationRegistry.hpp"
+#include "../Serialization/Manager/SerializeManager.hpp"
 #include "Scene.hpp"
 namespace MultiStation{
 
@@ -7,13 +7,13 @@ namespace MultiStation{
 
 	public:
 		
-		SceneSerializer(SerializationRegistry& registry);
+		SceneSerializer(SerializeManager& registry);
 
 		bool Serialize(void* ref , IArchiveWriter* archive) override;
 		bool Deserialize(void* ref , IArchiveReader* archive) override;
 
 	private:
-		SerializationRegistry& m_registry;
+		SerializeManager& m_manager;
 	};
 
 }

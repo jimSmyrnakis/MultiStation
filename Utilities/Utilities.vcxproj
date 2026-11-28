@@ -152,10 +152,13 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="Source\BitMap\BitMap.cpp" />
+    <ClCompile Include="Source\Tree\Tree.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Include\Utilities.hpp" />
     <ClInclude Include="Source\BitMap\BitMap.hpp" />
+    <ClInclude Include="Source\Tree\Tree.hpp" />
+    <ClInclude Include="Source\DAG\DAG.hpp" />
     <ClInclude Include="Source\Queue\Queue.hpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

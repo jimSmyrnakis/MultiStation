@@ -1,0 +1,29 @@
+Assets { 
+Count : 1
+Asset0 { 
+uuid : ( 19 , 8708118540418816513 ) 
+path : ( 61 , C:\Users\User\Pictures\8708118540418816513AITextureAsset.asst ) 
+type : ( 14 , AITextureAsset ) 
+metadata path : ( 0 ,  ) 
+access state : 1
+ } 
+ } 
+Sources { 
+Count : 1
+Source0 { 
+uuid : ( 19 , 5590573550978058498 ) 
+path : ( 40 , C:\Users\User\Pictures\admin_profile.png ) 
+metadata path : ( 63 , C:\Users\User\Pictures\admin_profile.png5590573550978058498.met ) 
+ } 
+ } 
+SourcesAssets { 
+Count : 1
+Source_Assets0 { 
+Count : 1
+group uuid : ( 19 , 5590573550978058498 ) 
+SourceAsset0 { 
+asset uuid : ( 19 , 8708118540418816513 ) 
+key : ( 5 , image ) 
+ } 
+ } 
+ } 

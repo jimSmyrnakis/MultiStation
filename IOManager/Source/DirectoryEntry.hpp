@@ -18,6 +18,8 @@ namespace MultiStation{
 			FileType type;
 			
 			std::string path;
+
+			std::string parent;
 			
 			std::string name;
 			

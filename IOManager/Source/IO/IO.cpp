@@ -4,7 +4,45 @@ namespace MultiStation {
 
 	namespace IO {
 
-		
+		ErrorCode ReadDir(const std::string& path, Directory& dir) {
+			Request req;
+			Response res;
+			
+			req.file_path = path;
+
+
+			ErrorCode ress = ReadDirReq(req, res);
+			if (ress == SUCCESS) {
+				dir = res.dir;
+			}
+
+			return ress;
+
+		}
+
+
+		ErrorCode RemoveDir(const std::string& path) {
+			Request req;
+			Response res;
+
+			req.file_path = path;
+
+
+			ErrorCode ress = RmveDirReq(req, res);
+
+			return ress;
+		}
+
+		ErrorCode MakeDir(const std::string& path){
+			Request req;
+			Response res;
+
+			req.file_path = path;
+
+
+			ErrorCode ress = MakeDirReq(req, res);
+			return ress;
+		}
 
 		ErrorCode Create(const std::string& filename, bool empty_if_exists) {
 			Request req;

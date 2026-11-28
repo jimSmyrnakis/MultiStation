@@ -187,6 +187,8 @@ namespace MultiStation {
 	}
 
 
-	
+	std::span<ISystemModule*> SystemManager::GetModules(void) noexcept {
+		return m_modules;
+	}
 
 }

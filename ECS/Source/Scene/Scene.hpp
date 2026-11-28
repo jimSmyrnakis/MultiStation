@@ -3,7 +3,6 @@
 #include "../ECSRegistry/Registry.hpp"
 #include "../System/SystemManager.hpp"
 #include "SceneSerializer.hpp"
-#include "../Streams/Streams.hpp"
 #include "../Object/ObjectMap.hpp"
 #include <memory>
 
@@ -22,7 +21,7 @@ namespace MultiStation {
 
 	public:
 
-		Scene(EngineContext& context  , ObjectMap& objMap  ) noexcept ;
+		Scene(EngineContext& context  , ObjectMap& objMap , UUID uuid  ) noexcept ;
 
 
 	public: // Entity Operations
@@ -285,6 +284,11 @@ namespace MultiStation {
 		 */
 		const std::string& GetName(CompID component) const noexcept;
 
+		/**
+		 *  
+		 * @param name
+		 * @returns Component id with matching name or MultiStation::BAD_ID if not found.
+		 */
 		CompID GetComponentIDByName(std::string& name);
 
 	public: // ECSRegistry Registration methods - Templated
@@ -381,9 +385,18 @@ namespace MultiStation {
 
 		
 	
+	public: // Extras
 
+		/**
+		 * @return The unique identifier of this scene . 
+		 */
+		UUID GetUUID(void) const noexcept;
 
-
+		/**
+		 * @brief Sets the unique identifier of this scene .
+		 * @param uuid The unique identifier of this scene .
+		 */
+		void SetUUID(UUID uuid) noexcept;
 		
 
 	private:
@@ -399,6 +412,7 @@ namespace MultiStation {
 		SceneGraph m_sceneGraph;
 		EngineContext& m_engineContext;
 		ObjectMap& m_objectMap;
+		UUID m_sceneUUID;
 	};
 
 

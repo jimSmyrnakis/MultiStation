@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64"><Configuration>Debug</Configuration><Platform>x64</Platform></ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals"><ProjectGuid>{7C4DE66F-1F15-4443-ABDA-8CB6433F8387}</ProjectGuid><WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion></PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration"><ConfigurationType>Application</ConfigurationType><PlatformToolset>v143</PlatformToolset><UseDebugLibraries>true</UseDebugLibraries></PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <PropertyGroup><OutDir>$(ProjectDir)bin\</OutDir><IntDir>$(ProjectDir)obj\</IntDir><LinkIncremental>false</LinkIncremental></PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile><LanguageStandard>stdcpp20</LanguageStandard><AdditionalIncludeDirectories>$(ProjectDir)..\..\GLM\Include;$(ProjectDir)..\..\Platform\Include;$(ProjectDir)..\..\Utilities\Include;$(ProjectDir)..\..\ImGui\Include;$(ProjectDir)..\..\ImGui\Source\ImGui;$(ProjectDir)..\..\ECS\Include;$(ProjectDir)..\..\Media\Include;$(ProjectDir)..\..\IOManager\Include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories></ClCompile>
+    <Link><SubSystem>Console</SubSystem><GenerateDebugInformation>false</GenerateDebugInformation><AdditionalDependencies>$(ProjectDir)..\Library\Debug\x64\AITextureModule.lib;$(ProjectDir)..\..\ECS\Library\Debug\x64\ECS.lib;$(ProjectDir)..\..\IOManager\Library\Debug\x64\IOManager.lib;$(ProjectDir)..\..\Platform\Library\Debug\x64\Platform.lib;$(ProjectDir)..\..\Utilities\Library\Debug\x64\Utilities.lib;%(AdditionalDependencies)</AdditionalDependencies></Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="TexturePipelineTests.cpp" />
+    <ClCompile Include="..\..\ECS\Source\AssetManager\ACP\ACP.cpp" />
+    <ClCompile Include="..\..\ECS\Source\AssetManager\ACP\ACPRegistry.cpp" />
+    <ClCompile Include="..\..\ECS\Source\AssetManager\AssetManager.cpp" />
+    <ClCompile Include="..\..\ECS\Source\AssetManager\AssetRepository\AssetRepo.cpp" />
+    <ClCompile Include="..\..\ECS\Source\AssetManager\AssetRepository\AssetRepoSerializer.cpp" />
+    <ClCompile Include="..\..\ECS\Source\AssetManager\Asset\Asset.cpp" />
+    <ClCompile Include="..\..\ECS\Source\AssetManager\Asset\Resource.cpp" />
+    <ClCompile Include="..\..\ECS\Source\AssetManager\Asset\TypeRegistry.cpp" />
+    <ClCompile Include="..\..\ECS\Source\AssetManager\Metadata\IMetadata.cpp" />
+    <ClCompile Include="..\..\ECS\Source\AssetManager\Metadata\MetadataManager.cpp" />
+    <ClCompile Include="..\..\ECS\Source\AssetManager\Storage\AssetStorage.cpp" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>

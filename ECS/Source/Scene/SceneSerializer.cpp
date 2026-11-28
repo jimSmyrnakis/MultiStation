@@ -2,7 +2,7 @@
 
 namespace MultiStation {
 
-	SceneSerializer::SceneSerializer(SerializationRegistry& registry) : m_registry(registry) {
+	SceneSerializer::SceneSerializer(SerializeManager& registry) : m_manager(registry) {
 
 	}
 
@@ -12,7 +12,9 @@ namespace MultiStation {
 			return false;
 		}
 		auto Ents = scene->GetAllEntities();
-		archive->BeginObject("Basic Info");
+		archive->BeginObject("Scene");
+		std::string uuid = std::to_string(scene->GetUUID());
+		archive->WriteField("UUID", uuid);
 		archive->WriteField("Entities", (int)Ents.size());
 		archive->EndObject();
 		// for all entities
@@ -28,7 +30,9 @@ namespace MultiStation {
 				for (CompID comp : Comps) {
 					std::string field = "Component" + std::to_string(i);
 					archive->WriteField(field, scene->GetName(comp));
-					bool has_it = m_registry.HasRegisterComponent(comp);
+					ObjID object_id;
+					scene->GetComponentObjectID(comp, object_id);
+					bool has_it = m_manager.HasRegisterObject(object_id);
 					archive->WriteField("Saved", has_it ? 1 : 0);
 					if (has_it) register_ids.push_back(comp);
 
@@ -39,7 +43,9 @@ namespace MultiStation {
 				// now write each register (for save) id
 				for (CompID comp : register_ids) {
 					void* data = scene->GetComponent( comp, ent);
-					m_registry.SerializeComponent(comp ,data ,  archive );
+					ObjID object_id;
+					scene->GetComponentObjectID(comp, object_id);
+					m_manager.SerializeObject(object_id,data );
 				}
 
 			}
@@ -57,7 +63,11 @@ namespace MultiStation {
 
 
 		int entities = 0;
-		archive->BeginObject("Basic Info");
+		archive->BeginObject("Scene");
+		std::string uuid ;
+		archive->ReadField("UUID", uuid);
+		UUID uuid_val = std::stoull(uuid);
+		scene->SetUUID(uuid_val);
 		archive->ReadField("Entities", entities);
 		archive->EndObject();
 		// for all entities
@@ -92,8 +102,9 @@ namespace MultiStation {
 					CompID comp = scene->GetComponentIDByName(names[j]);
 					// Create entity component
 					void* data = scene->AddComponent(ent, comp);
-
-					m_registry.DeserializeComponent(comp, data, archive);
+					ObjID object_id;
+					scene->GetComponentObjectID(comp, object_id);
+					m_manager.DeserializeObject(object_id, data);
 				}
 
 			}

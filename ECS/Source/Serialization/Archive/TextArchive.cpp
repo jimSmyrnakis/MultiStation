@@ -120,6 +120,13 @@ namespace MultiStation {
 		obj << fieldName << " : ";
 
 		size_t index = m_input.str().find(obj.str(), m_input.tellg());
+		// Optional unsigned fields retain the caller's default when absent from
+		// this object. Do not accidentally read that field from the next object.
+		const size_t objectEnd = m_input.str().find("\n } ", m_input.tellg());
+		if (index == std::string::npos ||
+			(objectEnd != std::string::npos && index > objectEnd)) {
+			return;
+		}
 
 		m_input.seekg(index + obj.str().length(), std::ios_base::beg);
 		m_input >> data;

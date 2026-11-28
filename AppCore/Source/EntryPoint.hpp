@@ -16,13 +16,9 @@ int main(int argc, char** argv) {
 	MultiStation::Application& app = *MultiStation::CreateApplication();
 	
 	app.Initialize();
-	// Run App SetUp given by the user
-	app.SetUp(app.GetEngine());
-	app.GetEngine().Init();
 	while (app.IsRunning()) {
 		app.Run();
 	}
-	app.GetEngine().Fini();
 	app.Finalize();
 	//MultiStation::IO::Fini();
 	MultiStation::DestroyApplication();

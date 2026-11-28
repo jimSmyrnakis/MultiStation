@@ -16,8 +16,8 @@ namespace MultiStation {
 		Component::EntitySerializable* entity_serializer = new Component::EntitySerializable();
 		Component::Transform3DSerializable* transf3D_serializer = new Component::Transform3DSerializable();
 		// Register Serializable components
-		ctx.GetSerializer()->RegisterComponent(GetComponentID<Component::Entity>(), entity_serializer);
-		ctx.GetSerializer()->RegisterComponent(GetComponentID<Component::Transform3D>(), transf3D_serializer);
+		ctx.GetSerializer()->RegisterObject(GetObjectID<Component::Entity>(), entity_serializer);
+		ctx.GetSerializer()->RegisterObject(GetObjectID<Component::Transform3D>(), transf3D_serializer);
 		// Register Inspectables to inspector registry in future 
 
 

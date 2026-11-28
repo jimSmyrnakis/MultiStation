@@ -19,8 +19,27 @@
     </ProjectConfiguration>
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="Source\AssetManager\ACP\ACP.hpp" />
+    <ClInclude Include="Source\AssetManager\ACP\Registry.hpp" />
+    <ClInclude Include="Source\AssetManager\ACP\Compiler.hpp" />
+    <ClInclude Include="Source\AssetManager\ACP\Exporter.hpp" />
+    <ClInclude Include="Source\AssetManager\ACP\Linker.hpp" />
+    <ClInclude Include="Source\AssetManager\AssetManager.hpp" />
+    <ClInclude Include="Source\AssetManager\AssetRepository\AssetRepository.hpp" />
+    <ClInclude Include="Source\AssetManager\Asset\Asset.hpp" />
+    <ClInclude Include="Source\AssetManager\Asset\Resource.hpp" />
+    <ClInclude Include="Source\AssetManager\Asset\TypeRegistry.hpp" />
+    <ClInclude Include="Source\AssetManager\Intermediate\IIntermediateData.hpp" />
+    <ClInclude Include="Source\AssetManager\Metadata\IMetadata.hpp" />
+    <ClInclude Include="Source\AssetManager\Metadata\MetadataManager.hpp" />
+    <ClInclude Include="Source\AssetManager\Records\AssetRecord.hpp" />
+    <ClInclude Include="Source\AssetManager\Records\SourceAssetRecord.hpp" />
+    <ClInclude Include="Source\AssetManager\Records\SourceRecord.hpp" />
+    <ClInclude Include="Source\AssetManager\Storage\AssetStorage.hpp" />
     <ClInclude Include="Source\ECSRegistry\CentralStorageManager.hpp" />
     <ClInclude Include="Source\Engine\Engine.hpp" />
+    <ClInclude Include="Source\Engine\Project.hpp" />
+    <ClInclude Include="Source\Engine\ProjectSerializer.hpp" />
     <ClInclude Include="Source\Object\ObjectMap.hpp" />
     <ClInclude Include="Source\ECSRegistry\ComponentArray\IComponentArray.hpp" />
     <ClInclude Include="Include\ECS.hpp" />
@@ -37,16 +56,28 @@
     <ClInclude Include="Source\Serialization\Archive\TextArchive.hpp" />
     <ClInclude Include="Source\Serialization\ISerialize.hpp" />
     <ClInclude Include="Source\Serialization\Registry\SerializationRegistry.hpp" />
-    <ClInclude Include="Source\Streams\FileStream.hpp" />
-    <ClInclude Include="Source\Streams\Streams.hpp" />
+    <ClInclude Include="Source\Serialization\Manager\SerializeManager.hpp" />
     <ClInclude Include="Source\System\ISystem.hpp" />
     <ClInclude Include="Source\System\ISystemModule.hpp" />
     <ClInclude Include="Source\System\SystemManager.hpp" />
     <ClInclude Include="Source\TaskManager\TaskScheduller.hpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="Source\AssetManager\ACP\ACP.cpp" />
+    <ClCompile Include="Source\AssetManager\ACP\ACPRegistry.cpp" />
+    <ClCompile Include="Source\AssetManager\AssetManager.cpp" />
+    <ClCompile Include="Source\AssetManager\AssetRepository\AssetRepo.cpp" />
+    <ClCompile Include="Source\AssetManager\AssetRepository\AssetRepoSerializer.cpp" />
+    <ClCompile Include="Source\AssetManager\Asset\Asset.cpp" />
+    <ClCompile Include="Source\AssetManager\Asset\Resource.cpp" />
+    <ClCompile Include="Source\AssetManager\Asset\TypeRegistry.cpp" />
+    <ClCompile Include="Source\AssetManager\Metadata\IMetadata.cpp" />
+    <ClCompile Include="Source\AssetManager\Metadata\MetadataManager.cpp" />
+    <ClCompile Include="Source\AssetManager\Storage\AssetStorage.cpp" />
     <ClCompile Include="Source\ECSRegistry\CentralStorageManager.cpp" />
     <ClCompile Include="Source\Engine\Engine.cpp" />
+    <ClCompile Include="Source\Engine\Project.cpp" />
+    <ClCompile Include="Source\Engine\ProjectSerializer.cpp" />
     <ClCompile Include="Source\Object\ObjectMap.cpp" />
     <ClCompile Include="Source\ECSRegistry\ComponentArray\IComponentArray.cpp" />
     <ClCompile Include="Source\ECSRegistry\EntityManager.cpp" />
@@ -58,6 +89,7 @@
     <ClCompile Include="Source\Scene\SceneSerializer.cpp" />
     <ClCompile Include="Source\Serialization\Archive\TextArchive.cpp" />
     <ClCompile Include="Source\Serialization\Registry\SerializationRegistry.cpp" />
+    <ClCompile Include="Source\Serialization\Manager\SerializeManager.cpp" />
     <ClCompile Include="Source\System\ISystem.cpp" />
     <ClCompile Include="Source\System\ISystemModule.cpp" />
     <ClCompile Include="Source\System\SystemManager.cpp" />

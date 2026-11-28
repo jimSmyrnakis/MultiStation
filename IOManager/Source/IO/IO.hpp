@@ -82,7 +82,13 @@ namespace MultiStation{
 		ErrorCode Close(int id);
 
 
+		ErrorCode ReadDir(const std::string& path, Directory& dir);
 
+		ErrorCode RemoveDir(const std::string& path);
+
+		ErrorCode MakeDir(const std::string& path);
+
+		
 
 		
 		 

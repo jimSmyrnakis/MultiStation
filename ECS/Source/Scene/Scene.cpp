@@ -2,10 +2,18 @@
 
 namespace MultiStation {
 	
-	Scene::Scene(EngineContext& context , ObjectMap& objMap) noexcept
-		: m_engineContext(context)  , m_objectMap(objMap){
+	Scene::Scene(EngineContext& context , ObjectMap& objMap , UUID uuid) noexcept
+		: m_engineContext(context)  , m_objectMap(objMap) , m_sceneUUID(uuid) {
 		
 		
+	}
+
+	UUID Scene::GetUUID(void) const noexcept {
+		return m_sceneUUID;
+	}
+
+	void Scene::SetUUID(UUID uuid) noexcept {
+		m_sceneUUID = uuid;
 	}
 	
 	bool Scene::RemoveEntity(EntID entity) noexcept {

@@ -3,6 +3,7 @@
 #include <Editor.hpp>
 #include <TransformModule.hpp>
 #include <Renderer3DDS.hpp>
+#include <AITextureModule.hpp>
 namespace MultiStation {
 
 	
@@ -28,7 +29,7 @@ namespace MultiStation {
 
 	void SandBox3D::SetUp(Engine& engine) noexcept {
 		
-		
+		engine.AddModule<AITextureModule>();
 		engine.AddModule<EditorModule>();
 		engine.AddModule<Transform3DModule>();
 		engine.AddModule<Renderer3DDSModule>();

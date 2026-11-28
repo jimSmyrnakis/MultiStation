@@ -131,6 +131,8 @@ Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "IOManager", "IOManager\IOMa
 EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "TransformModule", "TransformModule\TransformModule.vcxproj", "{7EE98EB1-17F9-423B-9D6B-EA3BBC704275}"
 EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "AITextureModule", "AITextureModule\AITextureModule.vcxproj", "{C27F6E18-A0E6-4AE7-B6C0-07CB8B3F4531}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|x64 = Debug|x64
@@ -291,6 +293,14 @@ Global
 		{7EE98EB1-17F9-423B-9D6B-EA3BBC704275}.Release|x64.Build.0 = Release|x64
 		{7EE98EB1-17F9-423B-9D6B-EA3BBC704275}.Release|x86.ActiveCfg = Release|Win32
 		{7EE98EB1-17F9-423B-9D6B-EA3BBC704275}.Release|x86.Build.0 = Release|Win32
+		{C27F6E18-A0E6-4AE7-B6C0-07CB8B3F4531}.Debug|x64.ActiveCfg = Debug|x64
+		{C27F6E18-A0E6-4AE7-B6C0-07CB8B3F4531}.Debug|x64.Build.0 = Debug|x64
+		{C27F6E18-A0E6-4AE7-B6C0-07CB8B3F4531}.Debug|x86.ActiveCfg = Debug|Win32
+		{C27F6E18-A0E6-4AE7-B6C0-07CB8B3F4531}.Debug|x86.Build.0 = Debug|Win32
+		{C27F6E18-A0E6-4AE7-B6C0-07CB8B3F4531}.Release|x64.ActiveCfg = Release|x64
+		{C27F6E18-A0E6-4AE7-B6C0-07CB8B3F4531}.Release|x64.Build.0 = Release|x64
+		{C27F6E18-A0E6-4AE7-B6C0-07CB8B3F4531}.Release|x86.ActiveCfg = Release|Win32
+		{C27F6E18-A0E6-4AE7-B6C0-07CB8B3F4531}.Release|x86.Build.0 = Release|Win32
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
