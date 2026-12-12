@@ -5,7 +5,13 @@
 #include "../Metadata/MetadataManager.hpp"
 #include <Utilities.hpp>
 #include <unordered_map>
+#include <atomic>
 namespace MultiStation {
+
+	struct AssetBlock {
+		Asset* ptr = nullptr;
+		std::atomic<uint32_t> ref_counter = 0;
+	};
 
 	class AssetStorage {
 
@@ -94,6 +100,7 @@ namespace MultiStation {
 		AssetRepository& m_repo;
 		MetadataManager& m_metaManager;
 		AssetTypeRegistry& m_typeRegistry;
+		DAG<UUID> m_assetsDependencies; // keeps at runtime the dependencies of assets
 		std::unordered_map<
 			UUID, 
 			Asset*

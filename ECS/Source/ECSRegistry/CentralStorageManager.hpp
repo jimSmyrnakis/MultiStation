@@ -106,10 +106,17 @@ namespace MultiStation{
 		 */
 		static bool HasRegister(CompID component) noexcept;
 
+		/**
+		 * @returns A view of all registered component type IDs across the pool.
+		 */
+		static std::span<const CompID> GetRegisteredComponents(void) noexcept;
+
 	private:
 
 		static ECSStorage* s_storages;
 		static uint16_t s_total;
+		static std::vector<CompID> s_registered_components;
+
 	};
 
 
@@ -125,8 +132,13 @@ namespace MultiStation{
 		for (uint16_t i = 0; i < s_total; i++) {
 			s_storages[i].components[compID] = new ComponentArray<T>();
 		}
-
-
+		auto it = std::find(
+			s_registered_components.begin(),
+			s_registered_components.end(),
+			compID
+		);
+		if (it == s_registered_components.end())
+			s_registered_components.push_back(compID);
 	}
 
 	template<typename T>
@@ -163,6 +175,14 @@ namespace MultiStation{
 			s_storages[i].components.erase(it);
 
 		}
+
+		auto it = std::find(
+			s_registered_components.begin(),
+			s_registered_components.end(),
+			compID
+		);
+		if (it != s_registered_components.end())
+			s_registered_components.erase(it);
 	}
 
 	

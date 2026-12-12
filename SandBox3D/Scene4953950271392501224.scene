@@ -1,0 +1,48 @@
+Scene { 
+UUID : ( 19 , 4953950271392501224 ) 
+Entities : 2
+ } 
+Entity { 
+Count Components : 2
+Component0 : ( 38 , struct MultiStation::Component::Entity ) 
+Saved : 1
+Component1 : ( 43 , struct MultiStation::Component::Transform3D ) 
+Saved : 1
+EntityComponent { 
+name : ( 6 , Entity ) 
+UUID : ( 20 , 13267995932314915138 ) 
+ } 
+Transform3D { 
+Position.x : 0
+Position.y : 0
+Position.z : 0
+Rotation.x : 0
+Rotation.y : 0
+Rotation.z : 0
+Scale.x : 1
+Scale.y : 1
+Scale.z : 1
+ } 
+ } 
+Entity { 
+Count Components : 2
+Component0 : ( 38 , struct MultiStation::Component::Entity ) 
+Saved : 1
+Component1 : ( 43 , struct MultiStation::Component::Transform3D ) 
+Saved : 1
+EntityComponent { 
+name : ( 6 , Entity ) 
+UUID : ( 19 , 9175236975288712684 ) 
+ } 
+Transform3D { 
+Position.x : 0
+Position.y : 0
+Position.z : 0
+Rotation.x : 0
+Rotation.y : 0
+Rotation.z : 0
+Scale.x : 1
+Scale.y : 1
+Scale.z : 1
+ } 
+ } 

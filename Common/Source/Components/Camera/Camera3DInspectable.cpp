@@ -8,7 +8,7 @@ namespace MultiStation::Component {
 			return;
 
 		ImGui::PushID(data);
-		if (ImGui::CollapsingHeader("Camera 3D", ImGuiTreeNodeFlags_DefaultOpen)) {
+		
 			if (ImGui::BeginTable("Camera3DProperties", 2,
 				ImGuiTableFlags_SizingStretchProp)) {
 				ImGui::TableSetupColumn("Property", ImGuiTableColumnFlags_WidthFixed, 90.0f);
@@ -49,7 +49,6 @@ namespace MultiStation::Component {
 
 				ImGui::EndTable();
 			}
-		}
 		ImGui::PopID();
 	}
 

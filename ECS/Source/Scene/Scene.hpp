@@ -21,7 +21,7 @@ namespace MultiStation {
 
 	public:
 
-		Scene(EngineContext& context  , ObjectMap& objMap , UUID uuid  ) noexcept ;
+		Scene(EngineContext& context   , UUID uuid  ) noexcept ;
 
 
 	public: // Entity Operations
@@ -71,6 +71,34 @@ namespace MultiStation {
 		 *
 		 */
 		std::span<const CompID> GetEntityComponentsIDs(EntID entity) const noexcept;
+
+		/**
+		 * @brief Moves an entity and its subtree beneath the requested parent.
+		 * @param entity Existing non-root entity to reparent.
+		 * @param parent Existing parent ID; rootEntity attaches the entity to the root.
+		 * @return True if reparented or already attached to that parent. Returns false
+		 * for missing IDs, nullEntity, a root entity being moved, self-parenting,
+		 * or a relationship that would create a cycle.
+		 */
+		bool SetParent(EntID entity, EntID parent) noexcept;
+
+		/**
+		 * @brief Retrieves the direct parent of an entity.
+		 * @param entity Entity whose parent is requested.
+		 * @param[out] out Receives the parent's ID on success; unchanged on failure.
+		 * @return True on success; false if absent or equal to rootEntity or nullEntity.
+		 */
+		bool GetParent(EntID entity, EntID& out) const noexcept;
+
+		/**
+		 * @brief Returns a read-only view of an entity's direct child IDs.
+		 * @param entity Parent ID; rootEntity retrieves the top-level entities.
+		 * @return Child IDs in stored order, or an empty span if there are no children,
+		 * the entity is absent, or entity equals nullEntity.
+		 * @warning The span borrows graph storage. Reacquire it after hierarchy changes;
+		 * it must not be used after the graph is destroyed.
+		 */
+		std::span<const EntID> GetChildren(EntID entity) const noexcept;
 
 	public: // Component's Operations
 
@@ -170,18 +198,7 @@ namespace MultiStation {
 		const T* GetComponent(EntID entity) const noexcept;
 
 
-		/**
-		 * @brief Returns the stored name of component type T.
-		 * @tparam T The component type whose name is requested.
-		 * @return A const reference to the registered type's name, or the shared
-		 * fallback string "none" if T is not registered.
-		 * @note Registered names come from typeid(T).name() and are implementation-defined.
-		 * @warning A reference to a registered name becomes invalid when T is unregistered
-		 * or this registry is destroyed. Copy the string if it must outlive that storage.
-		 * The fallback string has static storage duration and is independent of the registry.
-		 */
-		template<typename T>
-		const std::string& GetName(void) const noexcept;
+		
 
 
 	public: // Untemplated component methods
@@ -285,6 +302,19 @@ namespace MultiStation {
 		const std::string& GetName(CompID component) const noexcept;
 
 		/**
+		 * @brief Returns the stored name of component type T.
+		 * @tparam T The component type whose name is requested.
+		 * @return A const reference to the registered type's name, or the shared
+		 * fallback string "none" if T is not registered.
+		 * @note Registered names come from typeid(T).name() and are implementation-defined.
+		 * @warning A reference to a registered name becomes invalid when T is unregistered
+		 * or this registry is destroyed. Copy the string if it must outlive that storage.
+		 * The fallback string has static storage duration and is independent of the registry.
+		 */
+		template<typename T>
+		const std::string& GetName(void) const noexcept;
+
+		/**
 		 *  
 		 * @param name
 		 * @returns Component id with matching name or MultiStation::BAD_ID if not found.
@@ -303,7 +333,7 @@ namespace MultiStation {
 		 * noexcept policy; they are not reported by returning 0.
 		 */
 		template<typename T>
-		CompID RegisterComponent(void) noexcept;
+		static CompID RegisterComponent(void) noexcept;
 
 
 		/**
@@ -312,7 +342,7 @@ namespace MultiStation {
 		 * @returns true if registered, false otherwise.
 		 */
 		template<typename T>
-		bool HasRegisterComponent(void) const noexcept;
+		static bool HasRegisterComponent(void) noexcept;
 
 
 
@@ -329,7 +359,7 @@ namespace MultiStation {
 		 * Views of affected entity signatures may also be invalidated or have changed contents.
 		 */
 		template<typename T>
-		CompID UnregisterComponent(void) noexcept;
+		static CompID UnregisterComponent(void) noexcept;
 
 	public: // ECSRegistry Registration methods - Non Templated
 
@@ -339,49 +369,9 @@ namespace MultiStation {
 		 * @param component The component ID
 		 * @returns true if registered false otherwise .
 		 */
-		bool HasRegister(CompID component) const noexcept;
+		static bool HasRegister(CompID component) noexcept;
 
-	public: // Graph Scene relations
-
-		/**
-		 * @brief Moves an entity and its subtree beneath the requested parent.
-		 * @param entity Existing non-root entity to reparent.
-		 * @param parent Existing parent ID; rootEntity attaches the entity to the root.
-		 * @return True if reparented or already attached to that parent. Returns false
-		 * for missing IDs, nullEntity, a root entity being moved, self-parenting,
-		 * or a relationship that would create a cycle.
-		 */
-		bool SetParent(EntID entity, EntID parent) noexcept;
-
-		/**
-		 * @brief Retrieves the direct parent of an entity.
-		 * @param entity Entity whose parent is requested.
-		 * @param[out] out Receives the parent's ID on success; unchanged on failure.
-		 * @return True on success; false if absent or equal to rootEntity or nullEntity.
-		 */
-		bool GetParent(EntID entity, EntID& out) const noexcept;
-
-		/**
-		 * @brief Returns a read-only view of an entity's direct child IDs.
-		 * @param entity Parent ID; rootEntity retrieves the top-level entities.
-		 * @return Child IDs in stored order, or an empty span if there are no children,
-		 * the entity is absent, or entity equals nullEntity.
-		 * @warning The span borrows graph storage. Reacquire it after hierarchy changes;
-		 * it must not be used after the graph is destroyed.
-		 */
-		std::span<const EntID> GetChildren(EntID entity) const noexcept;
-
-	
-		
-	public: // Object Map
-
-		/**
-		 * 
-		 * @param component_id The Component id 
-		 * @param object_id The object id of this component
-		 * @return The Component id as a object  
-		 */
-		bool GetComponentObjectID(CompID component_id, ObjID& object_id) noexcept;
+		static std::span<const CompID> GetRegisteredComponents(void) noexcept;
 
 		
 	
@@ -397,8 +387,30 @@ namespace MultiStation {
 		 * @param uuid The unique identifier of this scene .
 		 */
 		void SetUUID(UUID uuid) noexcept;
-		
 
+		/**
+		 * @brief Attach a component for each entity creation . This components must exist 
+		 * as types and they destroyed when the entity is destroyed .
+		 *  This is useful for example for a Transform component that must exist for every entity .
+		 * @param component The component id that will be attached for every entity creation .
+		 * @returns True for succesfull attach and false otherwise . 
+		 */
+		static bool AttachComponent( CompID component) noexcept;
+		
+		/**
+		 * @brief Attach a component for each entity creation . This components must exist
+		 * as types and they destroyed when the entity is destroyed .
+		 *  This is useful for example for a Transform component that must exist for every entity .
+		 * @tparam T The component type that will be attached for every entity creation .
+		 * @returns True for succesfull attach and false otherwise .
+		 */
+		template<typename T>
+		static bool AttachComponent(void) noexcept;
+
+		bool IsDirty(void) const noexcept;
+		//void SetName(const std::string& name) noexcept;
+
+		//const std::string GetName(void) const noexcept;
 	private:
 		friend class SceneSerializer;
 		friend class SceneManager;
@@ -411,14 +423,15 @@ namespace MultiStation {
 		ECSRegistry m_ecsRegistry;
 		SceneGraph m_sceneGraph;
 		EngineContext& m_engineContext;
-		ObjectMap& m_objectMap;
 		UUID m_sceneUUID;
+		static std::vector<CompID> s_attachedComponents;
+		bool is_dirty;
 	};
 
 
 
 
-
+	
 
 
 
@@ -474,18 +487,21 @@ namespace MultiStation {
 	
 	template<typename T, typename... Args>
 	T* Scene::AddComponent(EntID entity, Args&&... args) noexcept {
+		is_dirty = true;
 		return m_ecsRegistry.AddComponent<T>(entity, std::forward<Args>(args)...);
 	}
 
 	
 	template<typename T, typename... Args>
 	T* Scene::ReplaceComponent(EntID entity, Args&&... args) noexcept {
+		is_dirty = true;
 		return m_ecsRegistry.ReplaceComponent<T>(entity, std::forward<Args>(args)...);
 	}
 
 	
 	template<typename T>
 	bool Scene::RemoveComponent(EntID entity) noexcept {
+		is_dirty = true;
 		return m_ecsRegistry.RemoveComponent<T>(entity);
 	}
 
@@ -525,21 +541,23 @@ namespace MultiStation {
 	
 	template<typename T>
 	CompID Scene::RegisterComponent(void) noexcept {
-		m_objectMap.AddComponent<T>();
-		return m_ecsRegistry.RegisterComponent<T>();
+		
+		ObjectMap::AddComponent<T>();
+		return ECSRegistry::RegisterComponent<T>();
 	}
 
 
 	
 	template<typename T>
-	bool Scene::HasRegisterComponent(void) const noexcept {
-		return m_ecsRegistry.HasRegisterComponent<T>();
+	bool Scene::HasRegisterComponent(void) noexcept {
+		return ECSRegistry::HasRegisterComponent<T>();
 	}
 
 	
 	template<typename T>
 	CompID Scene::UnregisterComponent(void) noexcept {
-		return m_ecsRegistry.UnregisterComponent<T>();
+		is_dirty = true;
+		return ECSRegistry::UnregisterComponent<T>();
 	}
 
 
@@ -550,5 +568,8 @@ namespace MultiStation {
 		return m_ecsRegistry.GetName<T>();
 	}
 
-
+	template<typename T>
+	bool Scene::AttachComponent(void) noexcept {
+		return AttachComponent(GetComponentID<T>());
+	}
 }

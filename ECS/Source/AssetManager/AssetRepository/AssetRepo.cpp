@@ -19,6 +19,13 @@ namespace MultiStation{
 
 
 	// Search methods
+
+	AssetRepository::AssetUUIDView AssetRepository::FindAllAssets(void) const noexcept {
+		return std::views::keys(m_assets);
+	}
+
+
+
 	bool AssetRepository::FindAssetBy(UUID uuid,AssetRecord& out) const noexcept{
 		auto it = m_assets.find(uuid);
 		if (it == m_assets.end()) {
@@ -28,6 +35,10 @@ namespace MultiStation{
 		out = it->second;
 
 		return true;
+	}
+
+	AssetRepository::SourceUUIDView AssetRepository::FindAllSources(void) const noexcept {
+		return std::views::keys(m_sources);
 	}
 
 	bool AssetRepository::FindSourceBy(UUID uuid,SourceRecord& out) const noexcept{

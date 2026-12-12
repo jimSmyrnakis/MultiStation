@@ -25,7 +25,8 @@ namespace MultiStation {
         for (const auto& scene : project.m_projectScenes) {
             archive->BeginObject("Scene" + std::to_string(index++));
             archive->WriteField("uuid", std::to_string(static_cast<uint64_t>(scene.first)));
-            archive->WriteField("loaded", scene.second ? 1u : 0u);
+            archive->WriteField("loaded", scene.second.loaded ? 1u : 0u);
+            archive->WriteField("path", scene.second.path);
             archive->EndObject();
         }
         archive->EndObject();
@@ -55,24 +56,32 @@ namespace MultiStation {
             if (!ParseUUID(activeText, uuid)) return false;
             active = uuid;
         }
-        std::unordered_map<UUID, bool> scenes;
+        std::unordered_map<UUID, SceneRecord> scenes;
         archive->BeginObject("Scenes");
         archive->ReadField("Count", count);
         for (unsigned int i = 0; i < count; ++i) {
             std::string uuidText;
+            std::string path;
             unsigned int loaded = 0;
             archive->BeginObject("Scene" + std::to_string(i));
             archive->ReadField("uuid", uuidText);
             archive->ReadField("loaded", loaded);
+            archive->ReadField("path", path);
             archive->EndObject();
             UUID uuid(0);
-            if (!ParseUUID(uuidText, uuid) || loaded > 1 || !scenes.emplace(uuid, loaded != 0).second)
+            SceneRecord record;
+            
+            if (!ParseUUID(uuidText, uuid) || loaded > 1 )
                 return false;
+            record.sceneID = uuid;
+            record.path = path;
+            record.loaded = loaded;
+            scenes[uuid] = record;
         }
         archive->EndObject();
         if (active) {
             auto it = scenes.find(*active);
-            if (it == scenes.end() || !it->second) return false;
+            if (it == scenes.end() ) return false;
         }
         project.m_repoPath = std::move(repoPath);
         project.m_projectScenes = std::move(scenes);

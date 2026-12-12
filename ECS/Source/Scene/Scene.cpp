@@ -2,10 +2,10 @@
 
 namespace MultiStation {
 	
-	Scene::Scene(EngineContext& context , ObjectMap& objMap , UUID uuid) noexcept
-		: m_engineContext(context)  , m_objectMap(objMap) , m_sceneUUID(uuid) {
+	Scene::Scene(EngineContext& context ,  UUID uuid) noexcept
+		: m_engineContext(context)  ,  m_sceneUUID(uuid) {
 		
-		
+		is_dirty = false;
 	}
 
 	UUID Scene::GetUUID(void) const noexcept {
@@ -17,6 +17,7 @@ namespace MultiStation {
 	}
 	
 	bool Scene::RemoveEntity(EntID entity) noexcept {
+		is_dirty = true;
 		if (!m_ecsRegistry.HasEntity(entity)) {
 			return false;
 		}
@@ -32,7 +33,10 @@ namespace MultiStation {
 	EntID Scene::CreateEntity(void) noexcept {
 		EntID new_ent = m_ecsRegistry.CreateEntity();
 		m_sceneGraph.AddEntity(new_ent);
-		
+		for (CompID comp : s_attachedComponents) {
+			m_ecsRegistry.AddComponent(new_ent, comp);
+		}
+		is_dirty = true;
 		return new_ent;
 	}
 
@@ -53,6 +57,7 @@ namespace MultiStation {
 			((parent != rootEntity) && !m_ecsRegistry.HasEntity(parent) ) ) {
 			return false;
 		}
+		is_dirty = true;
 		return m_sceneGraph.SetParent(entity, parent);
 	}
 
@@ -64,6 +69,7 @@ namespace MultiStation {
 		return m_sceneGraph.GetParent(entity, out);
 	}
 
+	std::vector<CompID> Scene::s_attachedComponents;
 	
 	std::span<const EntID> Scene::GetChildren(EntID entity) const noexcept {
 		if (!m_ecsRegistry.HasEntity(entity) && (entity != rootEntity) ) {
@@ -85,8 +91,8 @@ namespace MultiStation {
 	}
 
 	
-	bool Scene::HasRegister(CompID component) const noexcept {
-		return m_ecsRegistry.HasRegister(component);
+	bool Scene::HasRegister(CompID component) noexcept {
+		return ECSRegistry::HasRegister(component);
 	}
 
 	
@@ -110,21 +116,45 @@ namespace MultiStation {
 		return m_ecsRegistry.GetSignatureOf(entity);
 	}
 
-	bool Scene::GetComponentObjectID(CompID component_id, ObjID& object_id) noexcept {
-		return m_objectMap.GetComponentObjectMap(component_id, object_id);
+	std::span<const CompID> Scene::GetRegisteredComponents(void) noexcept {
+		return ECSRegistry::GetRegisteredComponents();
 	}
 
+	bool Scene::AttachComponent(CompID component) noexcept {
+		if (!HasRegister(component)) {
+			return false;
+		}
+		
+		auto it = std::find(s_attachedComponents.begin(), s_attachedComponents.end(), component);
+		if (it != s_attachedComponents.end()) {
+			return false; // already attached
+		}
+		s_attachedComponents.push_back(component);
 
+		
+		
+		
+		
+		return true;
+	}
 
 	bool Scene::RemoveComponent(EntID entity, CompID component) noexcept {
+		auto it = std::find(s_attachedComponents.begin(), s_attachedComponents.end(), component);
+		if (it != s_attachedComponents.end()) {
+			return false; // attached cannot removed
+		}
+		is_dirty = true;
 		return m_ecsRegistry.RemoveComponent(entity, component);
 	}
 
 	void* Scene::AddComponent(EntID entity, CompID component) noexcept {
+
+		is_dirty = true;
 		return m_ecsRegistry.AddComponent(entity, component);
 	}
 
 	void* Scene::ReplaceComponent(EntID entity, CompID component) noexcept {
+		is_dirty = true;
 		return m_ecsRegistry.ReplaceComponent(entity, component);
 	}
 
@@ -135,5 +165,9 @@ namespace MultiStation {
 
 	CompID Scene::GetComponentIDByName(std::string& name) {
 		return m_ecsRegistry.GetComponentIDByName(name);
+	}
+
+	bool Scene::IsDirty(void) const noexcept {
+		return is_dirty;
 	}
 }

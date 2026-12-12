@@ -1,7 +1,9 @@
 #include "Asset.hpp"
 
 namespace MultiStation {
-
+	Asset::Asset(void) noexcept {
+		type = std::string(StaticTypeName());
+	}
 	void Asset::SetUUID(UUID uuid) noexcept {
 		this->uuid = uuid;
 	}
@@ -19,12 +21,17 @@ namespace MultiStation {
 	}
 
 	const std::string& Asset::GetType(void) const noexcept {
+		
 		return type;
 	}
 
 
 	const std::set<UUID>& Asset::GetDependencies(void) const noexcept {
 		return dependencies;
+	}
+
+	const std::string& Asset::GetExt(void) const noexcept {
+		return ext;
 	}
 
 	ErrorCode Asset::Initialize() noexcept {

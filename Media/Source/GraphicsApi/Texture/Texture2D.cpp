@@ -4,7 +4,7 @@
 #include <GLAD.hpp>
 #include <Platform.hpp>
 namespace MultiStation {
-    #define DEFAULT_TEX2D_DIM 1024
+    #define DEFAULT_TEX2D_DIM 128
 
     uint32_t DefaultTexture2D[DEFAULT_TEX2D_DIM][DEFAULT_TEX2D_DIM] ;
     static bool isInitiallized = false;
@@ -21,7 +21,48 @@ namespace MultiStation {
     //TODO - Request the maximum number of texture units that can be active at a draw
     uint32_t GetMaxTextureUnits(void) { return 16; } // for moment 16 is sure the maximum of a shader stage
     
+    void* Texture2D::GetData(void) noexcept {
+        return m_data;
+    }
 
+    void Texture2D::SetSampleProps(WRAP wrap, Filter minification, Filter magnification) noexcept {
+		
+        uint32_t wrapMode = GL_REPEAT;
+        switch (wrap) {
+		case WRAP::REPEAT:
+			wrapMode = GL_REPEAT;
+			break;
+		case WRAP::MIRROR:
+			wrapMode = GL_MIRRORED_REPEAT;
+			break;
+
+        }
+
+		uint32_t minFilter = GL_LINEAR;
+		switch (minification) {
+		case Filter::Nearest:
+			minFilter = GL_NEAREST;
+			break;
+		case Filter::Linear:
+			minFilter = GL_LINEAR;
+			break;
+		}
+
+		uint32_t magFilter = GL_LINEAR;
+        switch (magnification) {
+        case Filter::Nearest:
+            minFilter = GL_NEAREST;
+            break;
+        case Filter::Linear:
+            minFilter = GL_LINEAR;
+            break;
+        }
+
+        GLCALL(glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, wrapMode));
+        GLCALL(glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, wrapMode));
+        GLCALL(glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, minFilter));
+        GLCALL(glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, magFilter));
+    }
     
 
 
@@ -82,12 +123,14 @@ namespace MultiStation {
     
     void Texture2D::SetTexture(const Texture2DResolution res, void* data, TextureExternalFormat eformat) {
         Set(res, data, eformat);
+        m_data = data;
     }
 
     void Texture2D::Set(
         Texture2DResolution res,
         void* data, 
         TextureExternalFormat external) {
+        m_Resolution = res;
         // clear all previus except unit
         Clear();
         // if there is no texture object then make one

@@ -1,4 +1,5 @@
 #include "../Source/ImagePipeline.hpp"
+#include "../Source/ProjectSceneReader.hpp"
 #include <IO.hpp>
 #include <cassert>
 #include <cstring>
@@ -6,7 +7,7 @@
 using namespace MultiStation;
 
 int main(int argc, char** argv) {
-    assert(argc == 2);
+    assert(argc == 2 || argc == 3);
     const std::string directory = argv[1];
     const std::string source = directory + "\\fixture.bmp";
     const std::string target = directory + "\\fixture.asst";
@@ -54,7 +55,15 @@ int main(int argc, char** argv) {
     UUID imported(0);
     {
         SerializeManager serializer;
-        AssetManager manager(repository, serializer);
+        AssetRepository repo(serializer, repository);
+        AssetManager manager(serializer, repo);
+        AssetRecord other;
+        other.uuid = UUID(42);
+        other.type = "OtherAsset";
+        other.path = "other.asset";
+        other.access_state = AccessState::EDITABLE;
+        AssetRecord existing;
+        if (!repo.FindAssetBy(other.uuid, existing)) assert(repo.CreateAsset(other));
         manager.RegisterAsset<AITextureAsset>();
         assert(manager.RegisterExporter<AITextureExporter>());
         assert(manager.RegisterCompiler<AITextureCompiler>());
@@ -62,6 +71,12 @@ int main(int argc, char** argv) {
         SourceRecord sourceRecord;
         assert(manager.GetRepo().FindSourceByPath(source, sourceRecord));
         assert(manager.GetRepo().FindAssetUUIDBy(sourceRecord.uuid, "image", imported));
+        bool listed = false, listedOther = false;
+        for (const UUID& id : manager.GetRepo().FindAllAssets()) {
+            if (id == imported) listed = true;
+            if (id == other.uuid) listedOther = true;
+        }
+        assert(listed && listedOther);
         auto* importedAsset = dynamic_cast<AITextureAsset*>(manager.Get(imported).Get());
         assert(importedAsset && importedAsset->Pixels() == expected);
         assert(manager.Unload(imported) == ErrorCode::SUCCESS);
@@ -72,11 +87,35 @@ int main(int argc, char** argv) {
     }
     {
         SerializeManager serializer;
-        AssetManager manager(repository, serializer);
+        AssetRepository repo(serializer, repository);
+        AssetManager manager(serializer, repo);
         manager.RegisterAsset<AITextureAsset>();
         assert(manager.Load(imported) == ErrorCode::SUCCESS);
         auto* reloaded = dynamic_cast<AITextureAsset*>(manager.Get(imported).Get());
         assert(reloaded && reloaded->Pixels() == expected);
         assert(manager.Unload(imported) == ErrorCode::SUCCESS);
+    }
+    {
+        SerializeManager serializer;
+        const std::string path = directory + "\\scene-reader-test.proj";
+        Project project(path);
+        SceneRecord one{}; one.sceneID = UUID(123); one.path = "first.scene"; one.loaded = true;
+        SceneRecord two{}; two.sceneID = UUID(456); two.path = "second.scene"; two.loaded = false;
+        project.AddScene(one); project.AddScene(two);
+        assert(project.Save(serializer) == ErrorCode::SUCCESS);
+        std::vector<SceneRecord> scenes;
+        std::string error;
+        assert(ReadProjectScenes(path, scenes, error));
+        assert(scenes.size() == 2);
+        assert(scenes[0].sceneID == one.sceneID && scenes[0].path == one.path && scenes[0].loaded);
+        assert(scenes[1].sceneID == two.sceneID && scenes[1].path == two.path && !scenes[1].loaded);
+        assert(!ReadProjectScenes(directory + "\\missing.proj", scenes, error));
+        assert(scenes.size() == 2); // Failed refresh does not replace the last snapshot.
+    }
+    if (argc == 3) {
+        std::vector<SceneRecord> scenes;
+        std::string error;
+        assert(ReadProjectScenes(argv[2], scenes, error));
+        assert(!scenes.empty());
     }
 }

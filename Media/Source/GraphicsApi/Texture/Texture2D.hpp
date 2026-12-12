@@ -18,11 +18,25 @@ namespace MultiStation{
         
 
         public:
+            enum WRAP {
+                REPEAT ,
+                MIRROR  
+
+            };
+
+            enum Filter {
+                Nearest,
+                Linear
+            };
+            
             Texture2D(uint32_t Unit = 0 );
             //Initiallize the storage for the texture in the device and set default data in it
             //if the initiallization failed to make the storage on the device then the method hasAllocated will return false
             
             ~Texture2D(void);
+
+            void SetSampleProps(WRAP wrap, Filter minification, Filter magnification) noexcept;
+
             
             void SetTexture( const Texture2DResolution res, void* data, TextureExternalFormat eformat);
 
@@ -36,7 +50,11 @@ namespace MultiStation{
     
             void Unbind(void) const;
 
-            
+            void* GetData(void) noexcept;
+
+            inline Texture2DResolution GetRes(void) noexcept {
+                return m_Resolution;
+            }
 
             uint32_t  GetId(void) const;
 
@@ -44,7 +62,7 @@ namespace MultiStation{
             uint32_t                 m_TextureUnit;          // texture unit that this texture will bound to
             uint32_t                 m_ObjectId;             // The Texture Object Name 
             Texture2DResolution      m_Resolution;        // The maximum resolution of the 2D Texture 
-            
+            void* m_data = nullptr;
         private:
             // re-initialize the texture data , internal and external formats as well the dimensions
             void Set(Texture2DResolution res, void* data , TextureExternalFormat external);

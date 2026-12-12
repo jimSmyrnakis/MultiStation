@@ -2,7 +2,6 @@
 #include <string>
 
 namespace MultiStation{
-
 	struct IIntermediateData {
 		virtual ~IIntermediateData(void) noexcept = default;
 

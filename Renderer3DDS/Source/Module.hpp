@@ -4,6 +4,7 @@
 #include <ECS.hpp>
 namespace MultiStation{
 
+	class EditorRenderViewport;
 	class Renderer3DDSModule : public ISystemModule {
 	public:
 		void Init(EngineContext& context) noexcept override;
@@ -15,7 +16,8 @@ namespace MultiStation{
 		ISystem& GetSystem(void) noexcept override;
 
 	private:
-		Renderer3DDS* m_system;
+		Renderer3DDS* m_system = nullptr;
+		EditorRenderViewport* m_view = nullptr;
 	};
 
 }

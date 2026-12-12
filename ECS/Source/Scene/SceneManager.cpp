@@ -1,52 +1,33 @@
 #include "SceneManager.hpp"
-
+#include <ranges>
 #include <IO.hpp>
 namespace MultiStation {
 	SceneSerializer* SceneManager::s_sceneSerializer = nullptr;
 	
 	SceneManager::SceneManager(
 		EngineContext& ctx,
-		ObjectMap& objMap,
 		SerializeManager& manager,
 		SystemManager& sysMan,
 		IArchiveReader& reader,
-		IArchiveWriter& writer
+		IArchiveWriter& writer,
+		Project& proj
 	) noexcept
-		: m_context(ctx)  , m_objectMap(objMap) , m_serializeManager(manager) ,
-		  m_reader(reader) , m_writer(writer) , m_systemManager(sysMan) {
+		: m_context(ctx)  , m_serializeManager(manager) ,
+		  m_reader(reader) , m_writer(writer) , m_systemManager(sysMan) ,
+		  m_proj(proj) {
 
 		
-		m_context.GetCurrentScene = [this]() -> Scene* {
-			return this->GetCurrentScene();
-			};
-		m_context.CreateScene = [this]() -> int  {
-			return this->CreateScene();
-			};
-		m_context.ActivateScene = [this](int sceneID) -> bool {
-			return this->Activate(sceneID);
-			};
-		m_context.DestroyScene = [this](int sceneID) -> bool {
-			return this->Destroy(sceneID);
-			};
-		m_context.HasScene = [this](int sceneID) -> bool {
-			return this->HasScene(sceneID);
-			};
-		m_context.IsSceneLoaded = [this](int sceneID) -> bool {
-			return this->IsLoaded(sceneID);
-			};
-		m_context.LoadScene = [this](int sceneID, const std::string& path, bool ha) -> bool {
-			return this->Load(sceneID, path, ha);
-			};
-		m_context.SaveScene = [this](int sceneID, const std::string& path) -> bool {
-			return this->Save(sceneID, path);
+		m_context.GetSceneManager = [this]() -> SceneManager& {
+			return *this;
 			};
 
 		if (s_sceneSerializer == nullptr)
 			s_sceneSerializer = new SceneSerializer(m_serializeManager);
 		
 		m_serializeManager.RegisterObject(GetObjectID<Scene>(), s_sceneSerializer);
-		m_activeID = -1;
-		m_nextSceneID = 0;
+		m_activeID = 0;
+
+		
 	}
 
 	SceneManager::~SceneManager(void) noexcept {
@@ -79,30 +60,134 @@ namespace MultiStation {
 
 
 	void SceneManager::Init(void) noexcept {
-		m_scenes[0] = new Scene(m_context, m_objectMap , UUID());
-		m_activeID = 0;
-		m_nextSceneID++;
-		
-		Load(m_activeID, "./Scene.txt", true);
 		
 		
+		// Load project scenes
+		auto it = m_proj.GetScenes().begin();
+		for (it; it != m_proj.GetScenes().end(); it++) {
+			command cmd;
+			if (it->second.loaded == false) {
+				continue;
+			}
+			cmd.sceneID = it->first;
+			cmd.path = it->second.path;
+			cmd.clear_first = false;
+
+			m_scenes[cmd.sceneID] = new Scene(m_context, it->first);
+
+			std::span<ISystemModule*> modules = m_systemManager.GetModules();
+
+			for (ISystemModule* module : modules) {
+				module->OnSceneCreate(*m_scenes[cmd.sceneID]);
+			}
+
+			LoadSceneCommand(cmd);
+
+
+		}
+		auto activeScene = m_proj.GetActiveScene();
+		m_activeID = activeScene.has_value() ? activeScene.value() : (UUID)0;
+		command cmd;
+		if (m_activeID == 0) {
+			
+			m_activeID = cmd.sceneID;
+			cmd.clear_first = false;
+			CreateSceneCommand(cmd);
+			
+		}
+
+		ActivateSceneCommand(cmd);
 	}
 
 	void SceneManager::Fini(void) noexcept {
-		Save(m_activeID, "./Scene.txt");
-		ProcessPendingCommands();
+		
+	}
+	
+
+
+
+
+
+
+
+
+	const std::unordered_map<UUID, SceneRecord> SceneManager::GetProjectScenes(void) const noexcept {
+		return m_proj.GetScenes();
+	}
+
+
+	std::vector<Scene*> SceneManager::GetScenes(void) noexcept{
+		std::vector<Scene*> scenes;
+		for (auto& [id, scene] : m_scenes) {
+			scenes.push_back(scene);
+		}
+		return scenes;
+	}
+
+	const std::vector<Scene*> SceneManager::GetScenes(void) const noexcept{
+		std::vector<Scene*> scenes;
+		for (auto& [id, scene] : m_scenes) {
+			scenes.push_back(scene);
+		}
+		return scenes;
+	}
+
+
+	Scene* SceneManager::GetScene(UUID sceneID) noexcept{
+		return m_scenes.count(sceneID) != 0 ? m_scenes[sceneID] : nullptr;
+	}
+
+	const Scene* SceneManager::GetScene(UUID sceneID) const noexcept{
+		return m_scenes.count(sceneID) != 0 ? m_scenes.find(sceneID)->second : nullptr;
+	}
+
+	std::unordered_map<UUID , SceneRecord> SceneManager::GetProjectScenes(void) noexcept {
+		return m_proj.GetScenes();
+	}
+
+
+	bool SceneManager::ChangeScenePath(UUID scene, const std::string& path) noexcept {
+		if (!HasScene(scene)) {
+			return false;
+		}
+		MS_ENGINE_WARN("ChangeScenePath method is not implemented yet !");
+		//SceneRecord record; this should go as command for thread safety
+		//if (!m_proj.SetScenePath(scene, path))
+		//	return false;
+		return true;
 	}
 
 
 
-	/**
-	 * @brief Creates a new empty scene and returns the id of this scene (Scene is set as background Scene)
-	 *
-	 * @return The new scene id or -1 if there is no other scenes can be created
-	 */
-	int SceneManager::CreateScene(void) noexcept { // Create is very simple for now just create a new scene 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	UUID SceneManager::CreateScene(void) noexcept { // Create is very simple for now just create a new scene 
 		
-		int SceneID = m_nextSceneID++;
+		UUID SceneID ;
 		command cmd;
 		cmd.sceneID = SceneID ;
 		cmd.type = CMDType::CREATE;
@@ -111,17 +196,7 @@ namespace MultiStation {
 		return SceneID ;
 	}
 
-	/**
-	 * @brief Loads a scene from contents of a file , if this scene has already things inside
-	 * is possible to choose if they will removed first or not . By default the scene will be cleared first .
-	 * @param sceneID The Scene ID
-	 * @param clear_first If true the scene will be cleared first and then loaded otherwise it will be loaded on top of the existing scene
-	 * @param sceneName The scene path
-	 * @return A id of the scene or -1 if the scene path does not exist's .
-	 * @note If the scene is the active one then it will still remain active but at the same time the
-	 * new data will loaded as is running .
-	 */
-	bool SceneManager::Load(int sceneID, const std::string& sceneName, bool clear_first ) noexcept {
+	bool SceneManager::Load(UUID sceneID, bool clear_first ) noexcept {
 		// we should check if path exist's and is simple file but for now just let no check
 		if (!HasScene(sceneID))
 		{
@@ -130,7 +205,6 @@ namespace MultiStation {
 
 		command cmd;
 		cmd.clear_first = clear_first;
-		cmd.path = sceneName;
 		cmd.sceneID = sceneID;
 		cmd.type = CMDType::LOAD;
 		m_pendingCommands.Push(cmd);
@@ -138,22 +212,12 @@ namespace MultiStation {
 		return true;
 	}
 
-	/**
-	 * @returns True if the scene with this id is loaded and false otherwise .
-	 * @param SceneID The scene id
-	 */
-	bool SceneManager::IsLoaded(int SceneID) noexcept{
-		return false;
+	bool SceneManager::IsLoaded(UUID SceneID) noexcept{
+		return m_scenes.count(SceneID) !=0 ;
 	}
 
 
-	/**
-	 * @brief Saves the specified scene to a file (Based on Scene ID) .
-	 * @param sceneID The Scene id
-	 * @param sceneName The scene path to save the scene
-	 * @return True if the scene (Scene ID) exists and path exist's
-	 */
-	bool SceneManager::Save(int sceneID, const std::string& sceneName) noexcept{
+	bool SceneManager::Save(UUID sceneID) noexcept{
 		// we should check if path exist's and is simple file but for now just let no check
 		if (!HasScene(sceneID))
 		{
@@ -161,7 +225,7 @@ namespace MultiStation {
 		}
 
 		command cmd;
-		cmd.path = sceneName;
+		cmd.path = "";
 		cmd.sceneID = sceneID;
 		cmd.type = CMDType::SAVE;
 		m_pendingCommands.Push(cmd);
@@ -169,13 +233,7 @@ namespace MultiStation {
 		return true;
 	}
 
-	/**
-	 * @brief Deactivates the current scene and
-	 * activates a pre loaded scene (background scene) based on the id making it the active scene .
-	 * @param sceneID The Scene id
-	 * @return True if the scene is background scene (not active) and ofcourse exists .
-	 */
-	bool SceneManager::Activate(int sceneID) noexcept{
+	bool SceneManager::Activate(UUID sceneID) noexcept{
 		if (!HasScene(sceneID))
 		{
 			return false;
@@ -196,14 +254,7 @@ namespace MultiStation {
 		return true;
 	}
 
-	/**
-	 * @brief Destroyes a scene based on the id . If The id is the active scene then the last load
-	 * requested scene will be activated as the active scene or if there is no other scene then no scene
-	 * will exists .
-	 * @param sceneID The scene id
-	 * @return True if the scene exists and destroyed otherwise false
-	 */
-	bool SceneManager::Destroy(int sceneID) noexcept{
+	bool SceneManager::Destroy(UUID sceneID) noexcept{
 		
 
 		if (!HasScene(sceneID))
@@ -245,32 +296,47 @@ namespace MultiStation {
 		}
 	}
 
+
 	void SceneManager::LoadSceneCommand(const command& cmd) noexcept {
-		int sceneID = cmd.sceneID;
-		std::string path = cmd.path;
+		UUID sceneID = cmd.sceneID;
 		bool clear_first = cmd.clear_first;
 		if (!HasScene(sceneID))
 		{
 			return;
 		}
+		m_proj.SetSceneLoaded(sceneID);
+		SceneRecord record;
+		m_proj.GetScene(sceneID, record);
 		
-		m_serializeManager.LoadObject(GetObjectID<Scene>(), m_scenes[sceneID], path.c_str());
+		m_serializeManager.LoadObject(GetObjectID<Scene>(), m_scenes[sceneID], record.path.c_str());
+		m_proj.Save(m_serializeManager);
 	}
 
 	void SceneManager::SaveSceneCommand(const command& cmd) noexcept{
-		int sceneID = cmd.sceneID;
-		std::string path = cmd.path;
-
+		UUID sceneID = cmd.sceneID;
+		
 		if (!HasScene(sceneID))
 		{
 			return;
 		}
+		SceneRecord record;
+		IO::FileInfo info;
+		IO::Info(m_proj.GetPath(), info);
 
-		m_serializeManager.SaveObject(GetObjectID<Scene>(), m_scenes[sceneID], path.c_str());
+		if (!m_proj.GetScene(sceneID, record)) {
+			record.path = info.parent + "\\" + "Scene" + std::to_string(sceneID) + ".scene";
+			record.loaded = true;
+			record.sceneID = sceneID;
+			m_proj.AddScene(record);
+			
+		}
+
+		m_serializeManager.SaveObject(GetObjectID<Scene>(), m_scenes[sceneID], record.path.c_str());
+		m_proj.Save(m_serializeManager);
 	}
 
 	void SceneManager::ActivateSceneCommand(const command& cmd) noexcept{
-		int sceneID = cmd.sceneID;
+		UUID sceneID = cmd.sceneID;
 		if (!HasScene(sceneID))
 		{
 			return;
@@ -278,22 +344,25 @@ namespace MultiStation {
 		if (sceneID == m_activeID)
 			return;
 
-		std::span<ISystemModule*> modules = m_systemManager.GetModules();
-
-		for (ISystemModule* module : modules) {
-			module->OnSceneDeactivate(*m_scenes[m_activeID]);
-		}
-
+		m_systemManager.OnSceneDeactivate(*m_scenes[m_activeID]);
 
 		m_activeID = sceneID;
-
-		
-
-		for (ISystemModule* module : modules) {
-			module->OnSceneActivate(*m_scenes[m_activeID]);
+		SceneRecord record;
+		if (m_proj.GetScene(sceneID, record)) {
+			m_proj.ClearActiveScene();
+			m_proj.SetActiveScene(m_activeID);
+			// if scene is recorded saved one on project then do the activate change one
+			// otherwise let a real saved scene a existing active one
 		}
+		
+		m_proj.Save(m_serializeManager);
+		
+		m_systemManager.OnSceneActivate(*m_scenes[m_activeID]);
 	}
-
+	void SceneManager::DeactivateSceneCommand(const command& cmd) noexcept {
+		m_proj.ClearActiveScene();
+		m_activeID = 0;
+	}
 	void SceneManager::DestroySceneCommand(const command& cmd) noexcept{
 		auto it = m_scenes.find(cmd.sceneID);
 
@@ -301,42 +370,41 @@ namespace MultiStation {
 			return;
 
 		if (m_activeID == cmd.sceneID)
-			m_activeID = -1;
+			m_activeID = 0;
 
-		std::span<ISystemModule*> modules = m_systemManager.GetModules();
+		m_systemManager.OnSceneDestroy(*m_scenes[cmd.sceneID]);
 
-		for (ISystemModule* module : modules) {
-			module->OnSceneDestroy(*it->second);
+		// Remove the file all together
+		SceneRecord record;
+		if (m_proj.GetScene(cmd.sceneID, record)) {
+			// maybe just let it to disk for now :( ?
 		}
 
 		delete it->second;
+		m_proj.RemoveScene(it->first);
 		m_scenes.erase(it);
+		m_proj.Save(m_serializeManager);
 
 	}
 
 	void SceneManager::CreateSceneCommand(const command& cmd) noexcept {
-		int sceneID = cmd.sceneID;
+		UUID sceneID = cmd.sceneID;
 		
-		if (!HasScene(sceneID))
-		{
-			return;
-		}
 		
 
-		m_scenes[sceneID] = new Scene(m_context, m_objectMap , UUID());
+		m_scenes[sceneID] = new Scene(m_context , sceneID);
 
-		std::span<ISystemModule*> modules = m_systemManager.GetModules();
-
-		for (ISystemModule* module : modules) {
-			module->OnSceneCreate(*m_scenes[sceneID]);
-		}
-
+		m_systemManager.OnSceneCreate(*m_scenes[sceneID]);
+		
+		// thisscene exist's here i temporary except if we save it
+		// This makes possible to create temporary scenes for everything we might 
+		// need 
 
 		return;
 	}
 
 
-	bool SceneManager::HasScene(int sceneID) noexcept {
+	bool SceneManager::HasScene(UUID sceneID) noexcept {
 		auto it = m_scenes.find(sceneID);
 
 		if (it == m_scenes.end())

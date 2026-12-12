@@ -15,23 +15,8 @@ namespace MultiStation::Component {
         if (!entity)
             return;
 
-        if (!ImGui::CollapsingHeader(
-            "Entity",
-            ImGuiTreeNodeFlags_DefaultOpen))
-        {
-            return;
-        }
 
-        ImGui::PushStyleVar(
-            ImGuiStyleVar_ItemSpacing,
-            ImVec2(8.0f, 6.0f)
-        );
-
-        ImGui::BeginChild(
-            "EntityInspector",
-            ImVec2(0.0f, 110.0f),
-            ImGuiChildFlags_Borders
-        );
+        
 
         if (ImGui::BeginTable(
             "EntityProperties",
@@ -114,9 +99,6 @@ namespace MultiStation::Component {
             ImGui::EndTable();
         }
 
-        ImGui::EndChild();
-
-        ImGui::PopStyleVar();
     }
 
 

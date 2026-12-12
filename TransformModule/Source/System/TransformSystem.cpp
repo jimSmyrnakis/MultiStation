@@ -24,14 +24,15 @@ namespace MultiStation {
 	void CaculateTransform(Component::Transform3D& transform);
 
 	void RecursiveWorldMats(EntID entity, EngineContext& context) {
-
+		Scene* scene = context.GetSceneManager().GetCurrentScene();
+		if (!scene) return;
 		// for each of its childs , call them
-		auto childrens = context.GetCurrentScene()->GetChildren(entity);
+		auto childrens = scene->GetChildren(entity);
 		auto* ent_tr = 
-			context.GetCurrentScene()->GetComponent<Component::Transform3D>(entity);
+			scene->GetComponent<Component::Transform3D>(entity);
 		for (EntID child : childrens) {
 			auto* tr =
-				context.GetCurrentScene()->GetComponent<Component::Transform3D>(child);
+				scene->GetComponent<Component::Transform3D>(child);
 			tr->word_matrix = ent_tr->word_matrix * tr->local_matrix;
 			RecursiveWorldMats(child, context);
 			
@@ -39,18 +40,19 @@ namespace MultiStation {
 	}
 
 	void TransformSystem::OnUpdate(float dt) noexcept {
-		
+		Scene* scene = m_context.GetSceneManager().GetCurrentScene();
+		if (!scene) return;
 
 		// for each entity caculate the transform
 		auto transforms = 
-			m_context.GetCurrentScene()->GetComponents<Component::Transform3D>();
+			scene->GetComponents<Component::Transform3D>();
 		// caculate all local transforms
 		for (auto& transform : transforms) {
 			CaculateTransform(transform);
 		}
 
 		// now caculate all world transforms
-		auto root_ents = m_context.GetCurrentScene()->GetChildren(rootEntity);
+		auto root_ents = scene->GetChildren(rootEntity);
 		for (EntID rootEnt : root_ents) {
 			RecursiveWorldMats(rootEnt, m_context);
 		}

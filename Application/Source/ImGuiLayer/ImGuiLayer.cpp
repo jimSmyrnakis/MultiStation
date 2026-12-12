@@ -21,12 +21,10 @@ namespace MultiStation {
 
 
     void ImGuiLayer::OnAttach(void) noexcept {
-
-
         // Setup Dear ImGui context
         IMGUI_CHECKVERSION();
         ImGui::CreateContext();
-        ImGuiIO& io = ImGui::GetIO(); 
+        ImGuiIO& io = ImGui::GetIO();
         io.ConfigFlags |= ImGuiConfigFlags_NavEnableKeyboard;     // Enable Keyboard Controls
         io.ConfigFlags |= ImGuiConfigFlags_NavEnableGamepad;      // Enable Gamepad Controls
         io.ConfigFlags |= ImGuiConfigFlags_DockingEnable;         // Enable Docking
@@ -34,7 +32,7 @@ namespace MultiStation {
         io.ConfigFlags |= ImGuiConfigFlags_ViewportsEnable;       // Enable Multi-Viewport / Platform Windows
 #endif
         // Setup Dear ImGui style
-        
+
         ImGui::StyleColorsDark();
         //ImGui::StyleColorsLight();
 

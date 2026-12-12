@@ -164,6 +164,10 @@ void main()
 	 *
 	 */
 	void Renderer3DDS::OnUpdate(float deltaTime) noexcept {
+        // Scene ownership belongs to SceneManager. Fetch it for this frame only,
+        // since the active scene can change or be destroyed between updates.
+        Scene* scene = m_context.GetSceneManager().GetCurrentScene();
+        if (viewport.x <= 0 || viewport.y <= 0) return;
         // Resize if needed
         if (viewport.x != lastViewportSize.x || viewport.y != lastViewportSize.y)
         {
@@ -182,8 +186,7 @@ void main()
 
         glUseProgram(shaderProgram);
         glBindVertexArray(VAO);
-        Scene* scene = m_context.GetCurrentScene ? m_context.GetCurrentScene() : nullptr;
-        if (scene && viewport.x > 0 && viewport.y > 0) {
+        if (scene) {
             // Fixed camera exposes the top, front and side of a cube at the origin.
             const glm::mat4 view = glm::lookAt(glm::vec3(6, 5, 8),
                 glm::vec3(0), glm::vec3(0, 1, 0));

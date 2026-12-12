@@ -1,6 +1,7 @@
 #pragma once
 #include "../Views/SceneHierarchyPanel.hpp"
 #include "../Views/InspectorPanel.hpp"
+#include "../Services/SceneHierarchyService.hpp"
 namespace MultiStation{
 
 	class SceneHierarchyController {
@@ -10,13 +11,13 @@ namespace MultiStation{
 		SceneHierarchyController(
 			SceneHierarchyPanel& view,
 			InspectorPanel& inspectorPanel,
-			EngineContext& context) noexcept;
+			SceneHierarchyService& service) noexcept;
 
 
 
 	private:
 		SceneHierarchyPanel& m_view;
 		InspectorPanel& m_inspectorPanel;
-		EngineContext& m_context;
+		SceneHierarchyService& m_service;
 	};
 }

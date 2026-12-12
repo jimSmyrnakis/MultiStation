@@ -12,8 +12,8 @@ namespace MultiStation {
 	public:
 
 		AssetManager(
-			const std::string& repo_path, 
-			SerializeManager& smanager
+			SerializeManager& smanager , 
+			AssetRepository& repo
 		) noexcept;
 
 		/**
@@ -100,6 +100,8 @@ namespace MultiStation {
 		 */
 		bool HasAsset(UUID uuid) noexcept;
 
+		bool GetAssetRuntimeID(UUID uuid , ObjID& id) noexcept;
+
 		template<typename T>
 		void RegisterAsset(void) noexcept;
 
@@ -119,13 +121,12 @@ namespace MultiStation {
 		bool RegisterCompiler(void) noexcept;
 
 	private:
-		std::unique_ptr<AssetRepository> m_repository;
 		std::unique_ptr<ACP> m_acp;
 		std::unique_ptr<AssetStorage> m_storage;
 		std::unique_ptr<MetadataManager> m_metadataManager;
 		std::unique_ptr<AssetTypeRegistry> m_typeReg;
+		AssetRepository& m_repository;
 		SerializeManager& m_smanager;
-		const std::string& m_repoPath;
 
 	};
 

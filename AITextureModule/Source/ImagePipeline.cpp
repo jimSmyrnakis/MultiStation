@@ -4,6 +4,7 @@
 #include <cctype>
 #include <limits>
 #define STBI_NO_STDIO
+#define STB_IMAGE_STATIC
 #define STB_IMAGE_IMPLEMENTATION
 #include "../ThirdParty/stb_image.h"
 
@@ -52,7 +53,7 @@ namespace MultiStation {
     const std::string& AITextureCompiler::GetSupportedIntermediateType() const noexcept { return IntermediateType; }
     const std::string& AITextureCompiler::SupportedMetadataType() const noexcept { return NoMetadata; }
     const std::string& AITextureCompiler::GetProducedAssetType() const noexcept { return AssetType; }
-    ErrorCode AITextureCompiler::Compile(const Input& in, Output&) noexcept {
+    ErrorCode AITextureCompiler::Compile(Input& in, Output&) noexcept {
         auto* image = dynamic_cast<AITextureIntermediate*>(in.data.get());
         auto* asset = dynamic_cast<AITextureAsset*>(in.asset);
         if (!image || !asset) return ErrorCode::BAD_PARAMS;

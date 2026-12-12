@@ -3,6 +3,8 @@
 #include "../Layer/Layer.hpp"
 #include "InspectorRegistry.hpp"
 #include <ImGui.hpp>
+#include "IconRegistry.hpp"
+#include "ToolBox.hpp"
 #include <vector>
 namespace MultiStation{
 	template<typename T>
@@ -113,6 +115,50 @@ namespace MultiStation{
 		template<typename T>
 		T* AcceptDrop(void);
 
+		/**
+		 * @brief Adds an icon to the IconRegistry for a given type T.
+		 * @tparam T The type of the object for which the icon is being added.
+		 * 
+		 */
+		template<typename T>
+		void AddIcon(const std::string& path) noexcept;
+
+		/**
+		 * @brief Retrieves the icon associated with a given type T from the IconRegistry.
+		 * @tparam T The type of the object for which the icon is being retrieved.
+		 * @return The ImTextureID of the icon, or nullptr if no icon is registered for this type.
+		 */
+		template<typename T>
+		ImTextureID GetIcon(void) noexcept;
+
+		/**
+		 * @brief Checks if an icon is registered for a given type T in the IconRegistry.
+		 * @tparam T The type of the object to check for an icon.
+		 * @return true if an icon is registered for this type, false otherwise.
+		 */
+		template<typename T>
+		bool HasIcon(const std::string& name) noexcept;
+
+
+		void AddIcon(const std::string& name, const std::string& path) noexcept;
+
+		ImTextureID GetIcon(const std::string& name) noexcept;
+
+		bool HasIcon(const std::string& name) noexcept;
+
+		/**
+		 * @brief Registers a new tool with the given name.
+		 * @param name The name of the tool to register.
+		 */
+		void RegisterTool(const std::string& name) noexcept;
+
+		/**
+		 * @brief Adds an action to the tool with the given name.
+		 * @param name The name of the tool to add the action to.
+		 * @param action The action to add to the tool.
+		 */
+		void AddActionTool(const std::string& name, std::function<void(void)> action) noexcept;
+
 	private:
 		/**
 		 * @brief Draws all the drawables in the EditorLayer.
@@ -120,9 +166,15 @@ namespace MultiStation{
 		 */
 		void Draw(void);
 
+		void DrawToolbox(void);
+
+		void DrawStatusBar(void);
+
 	private:
 		std::vector<IDrawable*> m_drawables;
 		InspectorRegistry m_InspectorRegistry;
+		IconRegistry m_IconRegistry;
+		ToolBox m_toolbox ;
 	};
 
 
@@ -176,6 +228,25 @@ namespace MultiStation{
 		ImGui::EndDragDropTarget();
 
 		return result;
+	}
+
+
+
+
+
+	template<typename T>
+	void EditorLayer::AddIcon(const std::string& path) noexcept {
+		m_IconRegistry.AddIcon<T>(path);
+	}
+
+	template<typename T>
+	ImTextureID EditorLayer::GetIcon(void) noexcept {
+		return m_IconRegistry.GetIcon<T>();
+	}
+
+	template<typename T>
+	bool EditorLayer::HasIcon(const std::string& name) noexcept {
+		return m_IconRegistry.HasIcon<T>(name);
 	}
 
 }

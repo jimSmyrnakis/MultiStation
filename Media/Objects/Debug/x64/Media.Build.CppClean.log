@@ -1,7 +1,5 @@
 c:\users\user\desktop\projects\multistation\media\library\debug\x64\media.pdb
 c:\users\user\desktop\projects\multistation\media\library\debug\x64\media.idb
-c:\users\user\desktop\projects\multistation\media\objects\debug\x64\glfwwindow.obj
-c:\users\user\desktop\projects\multistation\media\objects\debug\x64\glfwevents.obj
 c:\users\user\desktop\projects\multistation\media\objects\debug\x64\layerstack.obj
 c:\users\user\desktop\projects\multistation\media\objects\debug\x64\layer.obj
 c:\users\user\desktop\projects\multistation\media\objects\debug\x64\vlayout.obj
@@ -17,13 +15,17 @@ c:\users\user\desktop\projects\multistation\media\objects\debug\x64\format.obj
 c:\users\user\desktop\projects\multistation\media\objects\debug\x64\fbuffer.obj
 c:\users\user\desktop\projects\multistation\media\objects\debug\x64\error.obj
 c:\users\user\desktop\projects\multistation\media\objects\debug\x64\commands.obj
+c:\users\user\desktop\projects\multistation\media\objects\debug\x64\toolbox.obj
 c:\users\user\desktop\projects\multistation\media\objects\debug\x64\inspectorregistry.obj
+c:\users\user\desktop\projects\multistation\media\objects\debug\x64\icony.obj
 c:\users\user\desktop\projects\multistation\media\objects\debug\x64\editorlayer.obj
 c:\users\user\desktop\projects\multistation\media\objects\debug\x64\editor.obj
 c:\users\user\desktop\projects\multistation\media\objects\debug\x64\windowproperties.obj
 c:\users\user\desktop\projects\multistation\media\objects\debug\x64\window.obj
 c:\users\user\desktop\projects\multistation\media\objects\debug\x64\input.obj
 c:\users\user\desktop\projects\multistation\media\objects\debug\x64\myglfwinput.obj
+c:\users\user\desktop\projects\multistation\media\objects\debug\x64\glfwwindow.obj
+c:\users\user\desktop\projects\multistation\media\objects\debug\x64\glfwevents.obj
 c:\users\user\desktop\projects\multistation\media\library\debug\x64\media.lib
 c:\users\user\desktop\projects\multistation\media\objects\debug\x64\media.vcxproj.filelistabsolute.txt
 c:\users\user\desktop\projects\multistation\media\objects\debug\x64\media.tlog\cl.command.1.tlog

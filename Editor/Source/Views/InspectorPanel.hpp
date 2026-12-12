@@ -15,17 +15,19 @@ namespace MultiStation {
 
 		void SetSelectedEntity(EntID entity) noexcept;
 
+		void SetOnAddComponentCallback(std::function<void(EntID, CompID)> callback) noexcept;
+
 		EntID GetSelectedEntity(void) const noexcept;
 
 	private:
 
 		void DrawElements(void) noexcept;
-		void DrawAddComponentButton(void);
+		void DrawAddComponent(void) noexcept;
 	private:
 		EntID m_SelectedEntity = nullEntity;
 		EngineContext* m_context;
-		static Component::EntityInspectable s_entityComponentInspector;
-		static Component::Transform3DInspectable s_entityTransformInspector;
+		
+		std::function<void(EntID, CompID)> m_onAddComponentCallback;
 	};
 
 

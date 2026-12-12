@@ -95,4 +95,9 @@ namespace MultiStation {
 		);
 	}
 
+	std::vector<CompID> CentralStorageManager::s_registered_components;
+	std::span<const CompID> CentralStorageManager::GetRegisteredComponents(void) noexcept {
+		return s_registered_components;
+	}
+
 }

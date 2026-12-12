@@ -2,17 +2,20 @@
 
 namespace MultiStation {
 
-	AssetManager::AssetManager(const std::string& repo_path, SerializeManager& smanager) noexcept
-		: m_repoPath(repo_path) , m_smanager(smanager) {
-		m_repository = std::make_unique<AssetRepository>(m_smanager, m_repoPath);
+	AssetManager::AssetManager(
+		SerializeManager& smanager,
+		AssetRepository& repo
+	) noexcept
+		:  m_smanager(smanager) , m_repository(repo) {
+
 		m_metadataManager =
 			std::make_unique<MetadataManager>(m_smanager);
 		m_typeReg =
 			std::make_unique<AssetTypeRegistry>();
 		m_storage =
 			std::make_unique<AssetStorage>(
-				*m_repository, *m_metadataManager, *m_typeReg);
-		m_acp = std::make_unique<ACP>(*m_repository, m_smanager, *m_metadataManager, *m_storage);
+				m_repository, *m_metadataManager, *m_typeReg);
+		m_acp = std::make_unique<ACP>(m_repository, m_smanager, *m_metadataManager, *m_storage);
 	}
 
 	ErrorCode AssetManager::Build(const std::string& path) noexcept{
@@ -20,7 +23,16 @@ namespace MultiStation {
 	}
 
 
-	
+	bool AssetManager::GetAssetRuntimeID(UUID uuid, ObjID& id) noexcept {
+		if (!HasAsset(uuid))
+			return false;
+
+		Asset* asst = m_storage->Get(uuid);
+		if (!asst)
+			return false;
+
+		return m_typeReg->GetRuntimeID(asst->GetType(), id);
+	}
 
 
 
@@ -56,7 +68,7 @@ namespace MultiStation {
 	}
 
 	AssetRepository& AssetManager::GetRepo(void) noexcept {
-		return *m_repository;
+		return m_repository;
 	}
 
 	ErrorCode AssetManager::Save(

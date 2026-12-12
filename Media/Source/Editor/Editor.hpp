@@ -81,7 +81,49 @@ namespace MultiStation {
 		template<typename T>
 		static T* AcceptDrop(void);
 
+		/**
+		 * @brief Adds an icon to the IconRegistry for a given type T.
+		 * @tparam T The type of the object for which the icon is being added.
+		 *
+		 */
+		template<typename T>
+		static void AddIcon(const std::string& path) noexcept;
 
+		/**
+		 * @brief Retrieves the icon associated with a given type T from the IconRegistry.
+		 * @tparam T The type of the object for which the icon is being retrieved.
+		 * @return The ImTextureID of the icon, or nullptr if no icon is registered for this type.
+		 */
+		template<typename T>
+		static ImTextureID GetIcon(void) noexcept;
+
+		/**
+		 * @brief Checks if an icon is registered for a given type T in the IconRegistry.
+		 * @tparam T The type of the object to check for an icon.
+		 * @return true if an icon is registered for this type, false otherwise.
+		 */
+		template<typename T>
+		static bool HasIcon(const std::string& name) noexcept;
+
+
+		static void AddIcon(const std::string& name, const std::string& path) noexcept;
+
+		static ImTextureID GetIcon(const std::string& name) noexcept;
+
+		static bool HasIcon(const std::string& name) noexcept;
+
+		/**
+		 * @brief Registers a new tool with the given name.
+		 * @param name The name of the tool to register.
+		 */
+		static void RegisterTool(const std::string& name) noexcept;
+
+		/**
+		 * @brief Adds an action to the tool with the given name.
+		 * @param name The name of the tool to add the action to.
+		 * @param action The action to add to the tool.
+		 */
+		static void AddActionTool(const std::string& name, std::function<void(void)> action) noexcept;
 
 	private:
 		static EditorLayer s_layer;
@@ -102,6 +144,21 @@ namespace MultiStation {
 	template<typename T>
 	static T* Editor::AcceptDrop(void) {
 		return s_layer.AcceptDrop<T>();
+	}
+
+	template<typename T>
+	void Editor::AddIcon(const std::string& path) noexcept {
+		s_layer.AddIcon<T>(path);
+	}
+
+	template<typename T>
+	ImTextureID Editor::GetIcon(void) noexcept {
+		return s_layer.GetIcon<T>();
+	}
+
+	template<typename T>
+	bool Editor::HasIcon(const std::string& name) noexcept {
+		return s_layer.HasIcon<T>(name);
 	}
 
 }

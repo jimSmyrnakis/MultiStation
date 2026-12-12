@@ -19,6 +19,6 @@ namespace MultiStation {
         const std::string& GetSupportedIntermediateType() const noexcept override;
         const std::string& SupportedMetadataType() const noexcept override;
         const std::string& GetProducedAssetType() const noexcept override;
-        ErrorCode Compile(const Input& in, Output& out) noexcept override;
+        ErrorCode Compile(Input& in, Output& out) noexcept override;
     };
 }

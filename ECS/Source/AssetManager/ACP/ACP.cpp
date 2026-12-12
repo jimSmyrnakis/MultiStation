@@ -176,15 +176,20 @@ namespace MultiStation {
 					asset_record.path =
 						source_info.parent + "\\" +
 						std::to_string(asset_record.uuid) +
-						asset_record.type +
-						".asst";
+						asset_record.type + "." +
+						asset->GetExt();
 					auto metadata = asset->GetMetadata();
-					if (metadata) {
+					if (m_mmanager.HasRegister(asset->GetMetadataType())) {
+						if (!metadata) {
+							metadata = m_mmanager.Create(asset->GetMetadataType());
+							asset->SetMetadata(metadata);
+						}
+							
 						asset_record.metadata_path =
 						source_info.parent + "\\" +
-						std::to_string(asset_record.uuid) +
 						asset_record.type +
-						".met";
+						std::to_string(asset_record.uuid) +
+						".meta";
 						if (!m_mmanager.Save(asset_record.metadata_path, metadata)) {
 							// if that fails too then later when error handling will be better 
 							// we give the warning to the engine , now keep it secret :(

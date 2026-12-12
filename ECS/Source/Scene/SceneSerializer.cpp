@@ -11,6 +11,7 @@ namespace MultiStation {
 		if (!ref || !archive) {
 			return false;
 		}
+		scene->is_dirty = false;
 		auto Ents = scene->GetAllEntities();
 		archive->BeginObject("Scene");
 		std::string uuid = std::to_string(scene->GetUUID());
@@ -31,7 +32,7 @@ namespace MultiStation {
 					std::string field = "Component" + std::to_string(i);
 					archive->WriteField(field, scene->GetName(comp));
 					ObjID object_id;
-					scene->GetComponentObjectID(comp, object_id);
+					ObjectMap::GetComponentObjectMap(comp, object_id);
 					bool has_it = m_manager.HasRegisterObject(object_id);
 					archive->WriteField("Saved", has_it ? 1 : 0);
 					if (has_it) register_ids.push_back(comp);
@@ -44,7 +45,7 @@ namespace MultiStation {
 				for (CompID comp : register_ids) {
 					void* data = scene->GetComponent( comp, ent);
 					ObjID object_id;
-					scene->GetComponentObjectID(comp, object_id);
+					ObjectMap::GetComponentObjectMap(comp, object_id);
 					m_manager.SerializeObject(object_id,data );
 				}
 
@@ -101,9 +102,17 @@ namespace MultiStation {
 					// Get component id from name
 					CompID comp = scene->GetComponentIDByName(names[j]);
 					// Create entity component
-					void* data = scene->AddComponent(ent, comp);
+					// check if has it
+					void* data = nullptr;
+					if (scene->HasComponent(ent, comp)) {
+						data = scene->GetComponent(comp , ent);
+					}
+					else {
+						data = scene->AddComponent(ent, comp);
+					}
+						
 					ObjID object_id;
-					scene->GetComponentObjectID(comp, object_id);
+					ObjectMap::GetComponentObjectMap(comp, object_id);
 					m_manager.DeserializeObject(object_id, data);
 				}
 
@@ -111,6 +120,7 @@ namespace MultiStation {
 			archive->EndObject();
 		}
 
+		scene->is_dirty = false;
 		return true;
 	}
 

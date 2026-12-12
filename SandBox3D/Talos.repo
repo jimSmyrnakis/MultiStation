@@ -1,0 +1,140 @@
+Assets { 
+Count : 7
+Asset0 { 
+uuid : ( 19 , 6145196763227420596 ) 
+path : ( 57 , C:\Users\User\Pictures\6145196763227420596Texture.texture ) 
+type : ( 7 , Texture ) 
+metadata path : ( 54 , C:\Users\User\Pictures\Texture6145196763227420596.meta ) 
+access state : 1
+ } 
+Asset1 { 
+uuid : ( 20 , 13170569912632286449 ) 
+path : ( 63 , C:\Users\User\Pictures\13170569912632286449AITextureAsset.aitex ) 
+type : ( 14 , AITextureAsset ) 
+metadata path : ( 0 ,  ) 
+access state : 1
+ } 
+Asset2 { 
+uuid : ( 19 , 6639513232061066621 ) 
+path : ( 62 , C:\Users\User\Pictures\6639513232061066621AITextureAsset.aitex ) 
+type : ( 14 , AITextureAsset ) 
+metadata path : ( 0 ,  ) 
+access state : 1
+ } 
+Asset3 { 
+uuid : ( 19 , 2840641005661653195 ) 
+path : ( 62 , C:\Users\User\Pictures\2840641005661653195AITextureAsset.aitex ) 
+type : ( 14 , AITextureAsset ) 
+metadata path : ( 0 ,  ) 
+access state : 1
+ } 
+Asset4 { 
+uuid : ( 19 , 2372402410809109918 ) 
+path : ( 62 , C:\Users\User\Pictures\2372402410809109918AITextureAsset.aitex ) 
+type : ( 14 , AITextureAsset ) 
+metadata path : ( 0 ,  ) 
+access state : 1
+ } 
+Asset5 { 
+uuid : ( 19 , 2907069974414372058 ) 
+path : ( 54 , C:\Users\User\Pictures\2907069974414372058Texture..tex ) 
+type : ( 7 , Texture ) 
+metadata path : ( 54 , C:\Users\User\Pictures\Texture2907069974414372058.meta ) 
+access state : 1
+ } 
+Asset6 { 
+uuid : ( 19 , 3083926436311671739 ) 
+path : ( 57 , C:\Users\User\Pictures\3083926436311671739Texture.texture ) 
+type : ( 7 , Texture ) 
+metadata path : ( 54 , C:\Users\User\Pictures\Texture3083926436311671739.meta ) 
+access state : 1
+ } 
+ } 
+Sources { 
+Count : 6
+Source0 { 
+uuid : ( 19 , 7610778726230372360 ) 
+path : ( 40 , C:\Users\User\Pictures\admin_profile.png ) 
+metadata path : ( 63 , C:\Users\User\Pictures\admin_profile.png7610778726230372360.met ) 
+ } 
+Source1 { 
+uuid : ( 19 , 4560279507478627998 ) 
+path : ( 46 , C:\Users\User\Pictures\pastry_corner_logo2.png ) 
+metadata path : ( 69 , C:\Users\User\Pictures\pastry_corner_logo2.png4560279507478627998.met ) 
+ } 
+Source2 { 
+uuid : ( 19 , 1776060964459623283 ) 
+path : ( 44 , C:\Users\User\Pictures\admin_profile_jpg.jpg ) 
+metadata path : ( 67 , C:\Users\User\Pictures\admin_profile_jpg.jpg1776060964459623283.met ) 
+ } 
+Source3 { 
+uuid : ( 20 , 16170200240458050152 ) 
+path : ( 45 , C:\Users\User\Pictures\pastry_corner_logo.png ) 
+metadata path : ( 69 , C:\Users\User\Pictures\pastry_corner_logo.png16170200240458050152.met ) 
+ } 
+Source4 { 
+uuid : ( 19 , 4917051263520280822 ) 
+path : ( 45 , C:\Users\User\Pictures\admin_profile_jpg2.jpg ) 
+metadata path : ( 68 , C:\Users\User\Pictures\admin_profile_jpg2.jpg4917051263520280822.met ) 
+ } 
+Source5 { 
+uuid : ( 20 , 10922857410140642638 ) 
+path : ( 45 , C:\Users\User\Pictures\admin_profile_jpg3.jpg ) 
+metadata path : ( 69 , C:\Users\User\Pictures\admin_profile_jpg3.jpg10922857410140642638.met ) 
+ } 
+ } 
+SourcesAssets { 
+Count : 6
+Source_Assets0 { 
+Count : 1
+group uuid : ( 19 , 7610778726230372360 ) 
+SourceAsset0 { 
+asset uuid : ( 20 , 13170569912632286449 ) 
+key : ( 5 , image ) 
+ } 
+ } 
+Source_Assets1 { 
+Count : 1
+group uuid : ( 19 , 4560279507478627998 ) 
+SourceAsset0 { 
+asset uuid : ( 19 , 2840641005661653195 ) 
+key : ( 5 , image ) 
+ } 
+ } 
+Source_Assets2 { 
+Count : 2
+group uuid : ( 19 , 1776060964459623283 ) 
+SourceAsset0 { 
+asset uuid : ( 19 , 2372402410809109918 ) 
+key : ( 5 , image ) 
+ } 
+SourceAsset1 { 
+asset uuid : ( 19 , 2907069974414372058 ) 
+key : ( 0 ,  ) 
+ } 
+ } 
+Source_Assets3 { 
+Count : 1
+group uuid : ( 20 , 16170200240458050152 ) 
+SourceAsset0 { 
+asset uuid : ( 19 , 6639513232061066621 ) 
+key : ( 5 , image ) 
+ } 
+ } 
+Source_Assets4 { 
+Count : 1
+group uuid : ( 19 , 4917051263520280822 ) 
+SourceAsset0 { 
+asset uuid : ( 19 , 6145196763227420596 ) 
+key : ( 0 ,  ) 
+ } 
+ } 
+Source_Assets5 { 
+Count : 1
+group uuid : ( 20 , 10922857410140642638 ) 
+SourceAsset0 { 
+asset uuid : ( 19 , 3083926436311671739 ) 
+key : ( 0 ,  ) 
+ } 
+ } 
+ } 

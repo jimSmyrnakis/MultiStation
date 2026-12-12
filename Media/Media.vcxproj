@@ -93,7 +93,7 @@
       <PreprocessorDefinitions>WIN32;_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp20</LanguageStandard>
-      <AdditionalIncludeDirectories>$(ProjectDir)Source;$(SolutionDir)GLFW\include;$(SolutionDir)GLAD\include;$(SolutionDir)GLM\Include;$(SolutionDir)Platform\Include;$(SolutionDir)ECS\Include;$(SolutionDir)ImGui\Include;$(SolutionDir)ImGui\Source\ImGui</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir)Source;$(SolutionDir)GLFW\include;$(SolutionDir)GLAD\include;$(SolutionDir)GLM\Include;$(SolutionDir)Platform\Include;$(SolutionDir)ECS\Include;$(SolutionDir)ImGui\Include;$(SolutionDir)ImGui\Source\ImGui;$(SolutionDir)Utilities\Include</AdditionalIncludeDirectories>
       <LanguageStandard_C>stdc17</LanguageStandard_C>
     </ClCompile>
     <Link>
@@ -116,7 +116,7 @@
       <PreprocessorDefinitions>WIN32;NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp20</LanguageStandard>
-      <AdditionalIncludeDirectories>$(ProjectDir)Source;$(SolutionDir)GLFW\include;$(SolutionDir)GLAD\include;$(SolutionDir)GLM\Include;$(SolutionDir)Platform\Include;$(SolutionDir)ECS\Include;$(SolutionDir)ImGui\Include;$(SolutionDir)ImGui\Source\ImGui</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir)Source;$(SolutionDir)GLFW\include;$(SolutionDir)GLAD\include;$(SolutionDir)GLM\Include;$(SolutionDir)Platform\Include;$(SolutionDir)ECS\Include;$(SolutionDir)ImGui\Include;$(SolutionDir)ImGui\Source\ImGui;$(SolutionDir)Utilities\Include</AdditionalIncludeDirectories>
       <LanguageStandard_C>stdc17</LanguageStandard_C>
     </ClCompile>
     <Link>
@@ -139,7 +139,7 @@
       <PreprocessorDefinitions>_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp20</LanguageStandard>
-      <AdditionalIncludeDirectories>$(ProjectDir)Source;$(SolutionDir)GLFW\include;$(SolutionDir)GLAD\include;$(SolutionDir)GLM\Include;$(SolutionDir)Platform\Include;$(SolutionDir)ECS\Include;$(SolutionDir)ImGui\Include;$(SolutionDir)ImGui\Source\ImGui</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir)Source;$(SolutionDir)GLFW\include;$(SolutionDir)GLAD\include;$(SolutionDir)GLM\Include;$(SolutionDir)Platform\Include;$(SolutionDir)ECS\Include;$(SolutionDir)ImGui\Include;$(SolutionDir)ImGui\Source\ImGui;$(SolutionDir)Utilities\Include</AdditionalIncludeDirectories>
       <LanguageStandard_C>stdc17</LanguageStandard_C>
     </ClCompile>
     <Link>
@@ -162,7 +162,7 @@
       <PreprocessorDefinitions>NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp20</LanguageStandard>
-      <AdditionalIncludeDirectories>$(ProjectDir)Source;$(SolutionDir)GLFW\include;$(SolutionDir)GLAD\include;$(SolutionDir)GLM\Include;$(SolutionDir)Platform\Include;$(SolutionDir)ECS\Include;$(SolutionDir)ImGui\Include;$(SolutionDir)ImGui\Source\ImGui</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir)Source;$(SolutionDir)GLFW\include;$(SolutionDir)GLAD\include;$(SolutionDir)GLM\Include;$(SolutionDir)Platform\Include;$(SolutionDir)ECS\Include;$(SolutionDir)ImGui\Include;$(SolutionDir)ImGui\Source\ImGui;$(SolutionDir)Utilities\Include</AdditionalIncludeDirectories>
       <LanguageStandard_C>stdc17</LanguageStandard_C>
     </ClCompile>
     <Link>
@@ -183,9 +183,13 @@
     <ClInclude Include="Source\Core.hpp" />
     <ClInclude Include="Source\Editor\Editor.hpp" />
     <ClInclude Include="Source\Editor\EditorLayer.hpp" />
+    <ClInclude Include="Source\Editor\IconRegistry.hpp" />
     <ClInclude Include="Source\Editor\IDrawable.hpp" />
     <ClInclude Include="Source\Editor\IInspectable.hpp" />
     <ClInclude Include="Source\Editor\InspectorRegistry.hpp" />
+    <ClInclude Include="Source\Editor\MenuTree.hpp" />
+    <ClInclude Include="Source\Editor\stb_image.h" />
+    <ClInclude Include="Source\Editor\ToolBox.hpp" />
     <ClInclude Include="Source\Events\ApplicationEvent.hpp" />
     <ClInclude Include="Source\Events\Event.hpp" />
     <ClInclude Include="Source\Events\KeyEvent.hpp" />
@@ -199,11 +203,13 @@
     <ClInclude Include="Source\GraphicsApi\Shader\FShader.hpp" />
     <ClInclude Include="Source\GraphicsApi\Shader\Shader.hpp" />
     <ClInclude Include="Source\GraphicsApi\Shader\VShader.hpp" />
+    <ClInclude Include="Source\GraphicsApi\Texture\Texture.hpp" />
     <ClInclude Include="Source\GraphicsApi\Texture\Texture2D.hpp" />
     <ClInclude Include="Source\GraphicsApi\Texture\Texture2DResolution.hpp" />
     <ClInclude Include="Source\GraphicsApi\UBuffer\UBuffer.hpp" />
     <ClInclude Include="Source\GraphicsApi\VBuffer\VBuffer.hpp" />
     <ClInclude Include="Source\GraphicsApi\VBuffer\VLayout.hpp" />
+    <ClInclude Include="Source\Image\Image2D.hpp" />
     <ClInclude Include="Source\Window\GLFW\GLFWInput.hpp" />
     <ClInclude Include="Source\Window\GLFW\GLFWWindow.hpp" />
     <ClInclude Include="Source\Window\GLFW\MyGLFWInput.hpp" />
@@ -217,7 +223,9 @@
   <ItemGroup>
     <ClCompile Include="Source\Editor\Editor.cpp" />
     <ClCompile Include="Source\Editor\EditorLayer.cpp" />
+    <ClCompile Include="Source\Editor\Icony.cpp" />
     <ClCompile Include="Source\Editor\InspectorRegistry.cpp" />
+    <ClCompile Include="Source\Editor\ToolBox.cpp" />
     <ClCompile Include="Source\GraphicsApi\Commands\Commands.cpp" />
     <ClCompile Include="Source\GraphicsApi\Error.cpp" />
     <ClCompile Include="Source\GraphicsApi\FBuffer\FBuffer.cpp" />

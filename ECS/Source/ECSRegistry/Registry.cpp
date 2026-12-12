@@ -51,10 +51,13 @@ namespace MultiStation {
 		return components->GetComponentV(entity);
 	}
 
-	bool ECSRegistry::HasRegister(CompID id) const noexcept {
+	bool ECSRegistry::HasRegister(CompID id) noexcept {
 		return CentralStorageManager::HasRegister(id);
 	}
 
+	std::span<const CompID> ECSRegistry::GetRegisteredComponents(void) noexcept {
+		return CentralStorageManager::GetRegisteredComponents();
+	}
 	
 	void* ECSRegistry::GetComponents(CompID id) noexcept {
 		if (!HasRegister(id)) return nullptr;

@@ -4,13 +4,13 @@
 #include "../Storage/AssetStorage.hpp"
 namespace MultiStation {
 
-	
+	struct AssetBlock;
 	class Resource {
 		
 
 	public:
 
-		Resource(UUID& asset, AssetStorage& storage) noexcept;
+		Resource(UUID& asset, AssetStorage& storage ) noexcept;
 
 
 		
@@ -41,7 +41,7 @@ namespace MultiStation {
 	T* Resource::Get(void) noexcept {
 		if constexpr (std::is_base_of_v<Asset, T>) {
 			Asset* asset = Get();
-			if (T::GetStaticType() != asset->GetType()) {
+			if (T::StaticTypeName() != asset->StaticTypeName()) {
 				return nullptr;
 			}
 			return (T*)asset;

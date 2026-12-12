@@ -70,11 +70,11 @@ namespace MultiStation {
 				// σωστό offset σε bytes
 				uint32_t offsetBytes = params.Start * typeSize;
 
-				glDrawElements(glMode, count, glType, (void*)offsetBytes);
+				GLCALL(glDrawElements(glMode, count, glType, (void*)offsetBytes));
 			}
 			else
 			{
-				glDrawArrays(glMode, params.Start, params.Count);
+				GLCALL(glDrawArrays(glMode, params.Start, params.Count));
 			}
 		}
 

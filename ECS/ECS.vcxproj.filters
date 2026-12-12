@@ -141,6 +141,9 @@
     <ClInclude Include="Source\AssetManager\Storage\AssetStorage.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="Source\Engine\ProjectRecord.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Source\ECSRegistry\Registry.cpp">

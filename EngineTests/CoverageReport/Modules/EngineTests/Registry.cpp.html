@@ -62,10 +62,13 @@ namespace MultiStation {
 <span style = "background-color:#dfd">		return components-&gt;GetComponentV(entity);
 	}</span>
 
-<span style = "background-color:#dfd">	bool ECSRegistry::HasRegister(CompID id) const noexcept {
+<span style = "background-color:#dfd">	bool ECSRegistry::HasRegister(CompID id) noexcept {
 		return CentralStorageManager::HasRegister(id);
 	}</span>
 
+<span style = "background-color:#fdd">	std::span&lt;const CompID&gt; ECSRegistry::GetRegisteredComponents(void) noexcept {
+		return CentralStorageManager::GetRegisteredComponents();
+	}</span>
 	
 <span style = "background-color:#fdd">	void* ECSRegistry::GetComponents(CompID id) noexcept {
 		if (!HasRegister(id)) return nullptr;</span>

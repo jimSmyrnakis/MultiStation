@@ -79,13 +79,14 @@ namespace MultiStation {
 	private:
 		SceneManager* m_sceneManager;
 		SystemManager* m_systemManager;
+		std::unique_ptr<AssetRepository> m_assetRepository;
 		AssetManager* m_assetManager;
 		IArchiveReader* m_reader;
 		IArchiveWriter* m_writer;
 		EngineContext m_context;
 		ObjectMap m_objectMap;
 		SerializeManager m_smanager;
-		Project m_project;
+		Project* m_project;
 	};
 
 	// SYSTEM

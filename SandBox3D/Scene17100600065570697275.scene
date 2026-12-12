@@ -1,0 +1,114 @@
+Scene { 
+UUID : ( 20 , 17100600065570697275 ) 
+Entities : 5
+ } 
+Entity { 
+Count Components : 2
+Component0 : ( 38 , struct MultiStation::Component::Entity ) 
+Saved : 1
+Component1 : ( 43 , struct MultiStation::Component::Transform3D ) 
+Saved : 1
+EntityComponent { 
+name : ( 6 , Entity ) 
+UUID : ( 20 , 13165352679927906509 ) 
+ } 
+Transform3D { 
+Position.x : -5
+Position.y : 0
+Position.z : 0
+Rotation.x : 0
+Rotation.y : 36.25
+Rotation.z : 0
+Scale.x : 1
+Scale.y : 1
+Scale.z : 1
+ } 
+ } 
+Entity { 
+Count Components : 2
+Component0 : ( 38 , struct MultiStation::Component::Entity ) 
+Saved : 1
+Component1 : ( 43 , struct MultiStation::Component::Transform3D ) 
+Saved : 1
+EntityComponent { 
+name : ( 6 , Entity ) 
+UUID : ( 19 , 7606938500016351549 ) 
+ } 
+Transform3D { 
+Position.x : 3.8
+Position.y : 0
+Position.z : 0
+Rotation.x : 34.5
+Rotation.y : 0
+Rotation.z : 0
+Scale.x : 1
+Scale.y : 1
+Scale.z : 1
+ } 
+ } 
+Entity { 
+Count Components : 2
+Component0 : ( 38 , struct MultiStation::Component::Entity ) 
+Saved : 1
+Component1 : ( 43 , struct MultiStation::Component::Transform3D ) 
+Saved : 1
+EntityComponent { 
+name : ( 6 , Entity ) 
+UUID : ( 19 , 2724320951311617236 ) 
+ } 
+Transform3D { 
+Position.x : 0
+Position.y : 0
+Position.z : 0
+Rotation.x : 0
+Rotation.y : 0
+Rotation.z : 0
+Scale.x : 1
+Scale.y : 1
+Scale.z : 1
+ } 
+ } 
+Entity { 
+Count Components : 2
+Component0 : ( 38 , struct MultiStation::Component::Entity ) 
+Saved : 1
+Component1 : ( 43 , struct MultiStation::Component::Transform3D ) 
+Saved : 1
+EntityComponent { 
+name : ( 6 , Entity ) 
+UUID : ( 19 , 8942023155682873120 ) 
+ } 
+Transform3D { 
+Position.x : 0
+Position.y : 0
+Position.z : 0
+Rotation.x : 0
+Rotation.y : 0
+Rotation.z : 0
+Scale.x : 1
+Scale.y : 1
+Scale.z : 1
+ } 
+ } 
+Entity { 
+Count Components : 2
+Component0 : ( 38 , struct MultiStation::Component::Entity ) 
+Saved : 1
+Component1 : ( 43 , struct MultiStation::Component::Transform3D ) 
+Saved : 1
+EntityComponent { 
+name : ( 6 , Entity ) 
+UUID : ( 19 , 4013676674522816191 ) 
+ } 
+Transform3D { 
+Position.x : 0
+Position.y : 0
+Position.z : 0
+Rotation.x : 0
+Rotation.y : 0
+Rotation.z : 0
+Scale.x : 1
+Scale.y : 1
+Scale.z : 1
+ } 
+ } 

@@ -18,4 +18,5 @@
 #include "../Source/KeyCodes.hpp"
 #include "../Source/Window/Input.hpp"
 #include "../Source/Editor/Editor.hpp"
+#include "../Source/Image/Image2D.hpp"
 

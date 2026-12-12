@@ -5,62 +5,67 @@ namespace MultiStation {
 	SceneHierarchyController::SceneHierarchyController(
 		SceneHierarchyPanel& view,
 		InspectorPanel& inspectorPanel,
-		EngineContext& context) noexcept
-		: m_view(view), m_context(context) , m_inspectorPanel(inspectorPanel) {
-
+		SceneHierarchyService& service) noexcept
+		: m_view(view) , m_service(service), m_inspectorPanel(inspectorPanel) {
+		
+		
+		Editor::AddActionTool("Save", [this]() {
+			m_service.SaveActiveScene();
+			});
+		Editor::AddActionTool("SaveAll", [this]() {
+			m_service.SaveAllScenes();
+			});
+		m_view.SetActionCreateScene([this]() {
+			UUID newScene;
+			m_service.CreateScene(newScene);
+			});
 
 		view.SetActionRightClick([this]() {
-				Scene* scene = m_context.GetCurrentScene();
+				
 
 				SceneHierarchyAction action = m_view.GetLastAction();
 
 				switch (action) {
 				case SceneHierarchyAction::CreateChildEntity: {
-					EntID selectedEntity = m_view.GetSelectedEntity();
-					EntID newEnt = scene->CreateEntity();
-					Component::Entity* ent = scene->AddComponent<Component::Entity>(newEnt);
-					Component::Transform3D* tr =
-						scene->AddComponent<Component::Transform3D>(newEnt);
-					ent->id = newEnt;
-					scene->SetParent(newEnt, selectedEntity);
+					EntID out;
+					m_service.CreateEntity(out , m_view.GetSelectedEntity() );
 					break;
 				}
 				case SceneHierarchyAction::CreateRootEntity: {
-					EntID newEnt = scene->CreateEntity();
-					Component::Entity* ent = scene->AddComponent<Component::Entity>(newEnt);
-					Component::Transform3D* tr =
-						scene->AddComponent<Component::Transform3D>(newEnt);
-					ent->id = newEnt;
+					EntID out;
+					m_service.CreateEntity(out);
 					break;
 				}
 				case SceneHierarchyAction::RemoveEntity: {
-					EntID selectedEntity = m_view.GetSelectedEntity();
-					scene->RemoveEntity(selectedEntity);
+					m_service.RemoveEntity(m_view.GetSelectedEntity());
 					break;
 				}
 				default:
 					break;
 				}
 			});
-
+		
 		m_view.SetActionLeftClick(
 			[this]() {
 				EntID selectedEntity = m_view.GetSelectedEntity();
-				Scene* scene = m_context.GetCurrentScene();
-				if (scene->HasEntity(selectedEntity)) {
+				
+				if (m_service.HasEntity(selectedEntity)) {
 					m_inspectorPanel.SetSelectedEntity(selectedEntity);
 				}
+			}
+		);
+
+		m_view.SetOnActiveSceneChanged(
+			[this](UUID scene) {
+				m_service.ActivateScene(scene);
 			}
 		);
 
 		m_view.SetActionDropEntity(
 			[this](EntID* value) {
 				EntID selectedEntity = m_view.GetSelectedEntity();
-				Scene* scene = m_context.GetCurrentScene();
 				
-				if (!value || !scene) return;
-
-				scene->SetParent(*value, selectedEntity);
+				m_service.SetParent(selectedEntity, *value);
 			}
 		);
 

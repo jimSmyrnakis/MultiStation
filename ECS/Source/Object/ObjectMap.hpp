@@ -37,7 +37,7 @@ namespace MultiStation{
 		 * @note Does not register component storage or create a component instance.
 		 */
 		template<typename T>
-		ObjID AddComponent(void);
+		static ObjID AddComponent(void);
 
 		/**
 		 * @brief Records the runtime object type ID associated with module T.
@@ -46,7 +46,7 @@ namespace MultiStation{
 		 * @note Does not construct, initialize, or register a module with a manager.
 		 */
 		template<typename T>
-		ObjID AddModule(void);
+		static ObjID AddModule(void);
 
 		/**
 		 * @brief Looks up the runtime object type ID for a known component type.
@@ -55,7 +55,7 @@ namespace MultiStation{
 		 * @return true if an association exists; false otherwise.
 		 * @note Does not insert an entry or check component registration elsewhere.
 		 */
-		bool GetComponentObjectMap(CompID component_id , ObjID& object_id);
+		static bool GetComponentObjectMap(CompID component_id , ObjID& object_id);
 
 		/**
 		 * @brief Looks up the runtime object type ID for a known module type.
@@ -64,14 +64,14 @@ namespace MultiStation{
 		 * @return true if an association exists; false otherwise.
 		 * @note Does not insert an entry or check whether a module instance exists.
 		 */
-		bool GetModuleObjectMap(ModuleID module_id, ObjID& object_id);
+		static bool GetModuleObjectMap(ModuleID module_id, ObjID& object_id);
 
 	private:
 
 		/** @brief Known component type IDs mapped to their runtime object type IDs. */
-		std::unordered_map<CompID, ObjID> m_comps;
+		static std::unordered_map<CompID, ObjID> m_comps;
 		/** @brief Known module type IDs mapped to their runtime object type IDs. */
-		std::unordered_map<ModuleID, ObjID> m_mdls;
+		static std::unordered_map<ModuleID, ObjID> m_mdls;
 
 	};
 

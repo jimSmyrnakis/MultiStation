@@ -10,23 +10,8 @@ namespace MultiStation::Component {
         if (!transform)
             return;
 
-        if (!ImGui::CollapsingHeader(
-            "Transform 3D",
-            ImGuiTreeNodeFlags_DefaultOpen))
-        {
-            return;
-        }
+        
 
-        ImGui::PushStyleVar(
-            ImGuiStyleVar_ItemSpacing,
-            ImVec2(8.0f, 6.0f)
-        );
-
-        ImGui::BeginChild(
-            "Transform3DInspector",
-            ImVec2(0.0f, 180.0f),
-            ImGuiChildFlags_Borders
-        );
 
         auto DrawVec3 =
             [](const char* id,
@@ -291,9 +276,7 @@ namespace MultiStation::Component {
             ImGui::EndTable();
         }
 
-        ImGui::EndChild();
-
-        ImGui::PopStyleVar();
+        
     }
 
 	Transform3D::Transform3D(void) {
@@ -301,6 +284,7 @@ namespace MultiStation::Component {
         rotation = { 0,0,0 };
         scale    = { 1,1,1 };
         word_matrix = local_matrix = glm::mat4(1);
+		local_matrix = glm::mat4(1);
 	}
 
 

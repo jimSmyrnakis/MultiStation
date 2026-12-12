@@ -22,6 +22,8 @@ namespace MultiStation {
 
 		bool HasRegister(const std::string& type) noexcept;
 
+		bool GetRuntimeID(const std::string& type , ObjID& id) noexcept;
+
 		template<typename T>
 		std::string GetRegisterType(void) noexcept;
 
@@ -37,7 +39,9 @@ namespace MultiStation {
 			std::function<Asset*(void)>
 		> m_typeRegistry;
 
-
+		std::unordered_map<
+			std::string,
+			ObjID > m_runtimeIDs;
 	};
 
 
@@ -61,7 +65,7 @@ namespace MultiStation {
 				return asset;
 				};
 
-
+			m_runtimeIDs[GetRegisterType<T>()] = GetObjectID<T>();
 		}
 		else {
 			return; // not inherit from imetadata type

@@ -1,16 +1,17 @@
 #include "Resource.hpp"
-
+#include "../Storage/AssetStorage.hpp"
 namespace MultiStation {
 
 
-	Resource::Resource(UUID& asset, AssetStorage& storage) noexcept
-		: m_asset(asset), m_storage(storage) {
+	Resource::Resource(UUID& asset, AssetStorage& block) noexcept
+		: m_asset(asset), m_storage(block) {
 
 	}
 
 
 
 	Asset* Resource::Get(void) noexcept {
+		
 		return m_storage.Get(m_asset);
 	}
 

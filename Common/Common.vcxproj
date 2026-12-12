@@ -156,15 +156,27 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClInclude Include="Include\Common.hpp" />
+    <ClInclude Include="Source\Assets\Texture.hpp" />
+    <ClInclude Include="Source\Compilers\Texture2DCompiler.hpp" />
     <ClInclude Include="Source\Components\Camera\Camera.hpp" />
     <ClInclude Include="Source\Components\Entity.hpp" />
     <ClInclude Include="Source\Components\Transform3D.hpp" />
+    <ClInclude Include="Source\Exporters\Image2DExporter.hpp" />
+    <ClInclude Include="Source\Intermedeates\Image2DIntermedeate.hpp" />
+    <ClInclude Include="Source\stb_image.h" />
+    <ClInclude Include="Source\stb_image_write.h" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="Source\Assets\Metadata.cpp" />
+    <ClCompile Include="Source\Assets\Texture.cpp" />
+    <ClCompile Include="Source\Assets\TextureInspector.cpp" />
+    <ClCompile Include="Source\Compilers\Texture2DCompiler.cpp" />
     <ClCompile Include="Source\Components\Camera\Camera3D.cpp" />
     <ClCompile Include="Source\Components\Camera\Camera3DInspectable.cpp" />
     <ClCompile Include="Source\Components\Entity.cpp" />
     <ClCompile Include="Source\Components\Transform3D.cpp" />
+    <ClCompile Include="Source\Exporters\Image2DExporter.cpp" />
+    <ClCompile Include="Source\Intermedeates\Image2DIntermedeate.cpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

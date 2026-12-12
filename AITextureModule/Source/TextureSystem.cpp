@@ -1,4 +1,5 @@
 #include "TextureSystem.hpp"
+
 #include <GLAD.hpp>
 #include <IO.hpp>
 #include <algorithm>
@@ -56,21 +57,26 @@ namespace MultiStation {
             if (text.empty() || result.ec != std::errc() || result.ptr != text.data() + text.size()) return false;
             id = UUID(value); return true;
         }
-        bool IDFromFilename(const std::string& name, UUID& id) {
-            const std::string type = AITextureAsset::StaticTypeName();
-            const size_t pos = name.find(type);
-            if (pos == std::string::npos) return false;
-            const size_t dot = name.find_last_of('.');
-            if (dot == std::string::npos) return false;
-            const std::string digits = pos == 0 ? name.substr(type.size(), dot - type.size()) : name.substr(0, pos);
-            return ParseID(digits, id);
-        }
     }
     AITextureSystem::AITextureSystem(EngineContext& context) noexcept : m_context(context) {
         SetName("AI Texture");
     }
     AITextureSystem::~AITextureSystem() { ReleaseGraphics(); }
-    void AITextureSystem::OnUpdate(float) noexcept {}
+    void AITextureSystem::OnUpdate(float dt) noexcept {
+        m_projectRefreshTimer -= dt;
+        if (m_projectRefreshTimer <= 0.0f) {
+            RefreshProjectScenes();
+            m_projectRefreshTimer = 1.0f;
+        }
+    }
+    void AITextureSystem::RefreshProjectScenes() {
+        std::vector<SceneRecord> scenes;
+        std::string error;
+        
+            m_projectScenes.clear();
+            m_projectStatus = error;
+        
+    }
     void AITextureSystem::OnDettach() noexcept { ReleaseGraphics(); }
     AITextureAsset* AITextureSystem::Selected() noexcept {
         if (!m_selected) return nullptr;
@@ -102,33 +108,7 @@ namespace MultiStation {
             || !assets.GetRepo().FindAssetUUIDBy(source.uuid, "image", id)) {
             m_status = "Import did not produce an image asset."; return;
         }
-        if (Select(id)) {
-            IO::FileInfo info{};
-            if (IO::Info(path, info) == ErrorCode::SUCCESS && !info.parent.empty()) {
-                strncpy_s(m_directory, info.parent.c_str(), _TRUNCATE);
-            }
-            ScanDirectory();
-        }
-    }
-    void AITextureSystem::ScanDirectory() {
-        m_entries.clear();
-        IO::Directory directory;
-        if (IO::ReadDir(m_directory, directory) != ErrorCode::SUCCESS) {
-            m_status = "Could not read the directory."; return;
-        }
-        auto& repo = m_context.GetAssetManager().GetRepo();
-        for (const auto& entry : directory.entries) {
-            if (entry.info.type != IO::FileType::FILE) continue;
-            UUID id(0);
-            AssetRecord record;
-            if (IDFromFilename(entry.info.name, id) && repo.FindAssetBy(id, record)
-                && record.type == AITextureAsset::StaticTypeName()) {
-                m_entries.push_back({id, entry.info.name});
-            }
-        }
-        std::sort(m_entries.begin(), m_entries.end(),
-            [](const Entry& a, const Entry& b) { return a.name < b.name; });
-        m_status = "Found " + std::to_string(m_entries.size()) + " texture asset(s).";
+        Select(id);
     }
     void AITextureSystem::QueuePoint(float x, float y, bool first) {
         if (!m_canvasVisible || m_max.x <= m_min.x || m_max.y <= m_min.y
@@ -235,11 +215,20 @@ namespace MultiStation {
         ImGui::InputText("Image file", m_sourcePath, sizeof(m_sourcePath));
         if (ImGui::Button("Import image")) Import();
         ImGui::Separator();
-        ImGui::InputText("Asset directory", m_directory, sizeof(m_directory));
-        if (ImGui::Button("Browse assets")) ScanDirectory();
-        for (const Entry& entry : m_entries) {
-            ImGui::PushID(static_cast<int>(static_cast<uint64_t>(entry.id)));
-            if (ImGui::Selectable(entry.name.c_str(), m_selected && *m_selected == entry.id)) Select(entry.id);
+        ImGui::TextUnformatted("Project asset repository");
+        auto& repo = m_context.GetAssetManager().GetRepo();
+        for (const UUID& id : repo.FindAllAssets()) {
+            AssetRecord record;
+            if (!repo.FindAssetBy(id, record)) continue;
+            const std::string uuid = std::to_string(static_cast<uint64_t>(id));
+            ImGui::PushID(uuid.c_str());
+            const std::string label = record.type + " (" + uuid + ")";
+            const bool texture = record.type == AITextureAsset::StaticTypeName();
+            if (ImGui::Selectable(label.c_str(), m_selected && *m_selected == id)) {
+                if (texture) Select(id);
+                else m_status = "Only AI texture assets can be opened in this viewport.";
+            }
+            if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", record.path.c_str());
             ImGui::PopID();
         }
         ImGui::InputText("Asset UUID", m_uuidText, sizeof(m_uuidText));
@@ -257,6 +246,68 @@ namespace MultiStation {
         }
         if (m_selected) ImGui::Text("UUID: %llu%s", static_cast<unsigned long long>(static_cast<uint64_t>(*m_selected)), m_dirty ? " (modified)" : "");
         ImGui::TextWrapped("%s", m_status.c_str());
+        ImGui::End();
+    }
+    void AITextureSystem::DrawScenes() {
+        ImGui::Begin("Project Scenes");
+        if (ImGui::InputText("Project file", m_projectPath, sizeof(m_projectPath)))
+            m_projectRefreshTimer = 0.0f;
+        if (ImGui::Button("Refresh project scenes")) RefreshProjectScenes();
+        ImGui::TextUnformatted("Saved project scene records:");
+        if (m_projectScenes.empty() && m_projectStatus.empty())
+            ImGui::TextUnformatted("No recorded scenes.");
+        for (const SceneRecord& record : m_projectScenes) {
+            const std::string text = std::to_string(static_cast<uint64_t>(record.sceneID));
+            const bool runtimeKnown = m_context.GetSceneManager().HasScene(record.sceneID);
+            const std::string label = text + (runtimeKnown ? "  [known to scene manager]" : "  [not in scene manager]");
+            if (ImGui::Selectable(label.c_str())) strncpy_s(m_sceneUUIDText, text.c_str(), _TRUNCATE);
+            if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", record.path.c_str());
+        }
+        if (!m_projectStatus.empty()) ImGui::TextWrapped("%s", m_projectStatus.c_str());
+        ImGui::Separator();
+        if ( ImGui::Button("Create scene")) {
+            UUID id = m_context.GetSceneManager().CreateScene();
+            m_requestedScenes.push_back(id);
+            const std::string text = std::to_string(static_cast<uint64_t>(id));
+            strncpy_s(m_sceneUUIDText, text.c_str(), _TRUNCATE);
+            m_sceneStatus = "Scene creation requested. The engine processes requests after update.";
+        }
+        ImGui::TextUnformatted("Scene UUID");
+        ImGui::SameLine();
+        ImGui::SetNextItemWidth(220.0f);
+        ImGui::InputText("##sceneUUID", m_sceneUUIDText, sizeof(m_sceneUUIDText));
+        UUID selected(0);
+        const bool valid = ParseID(m_sceneUUIDText, selected);
+        if (ImGui::Button("Activate")) {
+            if (!valid)
+                m_sceneStatus = "Enter a valid scene UUID.";
+            else
+                m_sceneStatus = m_context.GetSceneManager().Activate(selected)
+                    ? "Activation requested." : "Scene was not found.";
+        }
+        ImGui::SameLine();
+        if (ImGui::Button("Save scene")) {
+            m_sceneStatus = valid && m_context.GetSceneManager().Save(selected)
+                ? "Save requested." : "Scene was not found or the UUID is invalid.";
+        }
+        Scene* active = m_context.GetSceneManager().GetCurrentScene() ;
+        if (active)
+            ImGui::Text("Active scene object UUID: %llu",
+                static_cast<unsigned long long>(static_cast<uint64_t>(active->GetUUID())));
+        else
+            ImGui::TextUnformatted("No active scene.");
+        if (!m_requestedScenes.empty()) {
+            bool heading = false;
+            for (UUID id : m_requestedScenes) {
+                const bool recorded = std::any_of(m_projectScenes.begin(), m_projectScenes.end(),
+                    [id](const SceneRecord& record) { return record.sceneID == id; });
+                if (recorded) continue;
+                if (!heading) { ImGui::TextUnformatted("Not yet recorded:"); heading = true; }
+                const std::string text = std::to_string(static_cast<uint64_t>(id));
+                if (ImGui::Selectable(text.c_str())) strncpy_s(m_sceneUUIDText, text.c_str(), _TRUNCATE);
+            }
+        }
+        ImGui::TextWrapped("%s", m_sceneStatus.c_str());
         ImGui::End();
     }
     void AITextureSystem::DrawViewport() {

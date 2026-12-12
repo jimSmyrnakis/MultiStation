@@ -19,7 +19,7 @@ namespace MultiStation {
 	 */
 	class Asset {
 	public:
-
+		Asset(void) noexcept;
 		/**
 		 * @brief virtual destructor for the Asset class
 		 */
@@ -89,12 +89,15 @@ namespace MultiStation {
 
 		bool IsInitialized(void) const noexcept;
 
+		virtual const std::string& GetExt(void) const noexcept ;
+
 		DECLARE_ASSET_TYPE(Asset);
 	protected:
 		UUID uuid{};
 		std::shared_ptr<IMetadata> metadata = nullptr;
 		std::string type = "";
 		std::set<UUID> dependencies = {};
+		std::string ext = "asset";
 	private:
 		friend class AssetTypeRegistry;
 		bool m_isInit = false;

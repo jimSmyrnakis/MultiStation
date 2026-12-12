@@ -39,6 +39,7 @@
     <ClInclude Include="Source\ECSRegistry\CentralStorageManager.hpp" />
     <ClInclude Include="Source\Engine\Engine.hpp" />
     <ClInclude Include="Source\Engine\Project.hpp" />
+    <ClInclude Include="Source\Engine\ProjectRecord.hpp" />
     <ClInclude Include="Source\Engine\ProjectSerializer.hpp" />
     <ClInclude Include="Source\Object\ObjectMap.hpp" />
     <ClInclude Include="Source\ECSRegistry\ComponentArray\IComponentArray.hpp" />

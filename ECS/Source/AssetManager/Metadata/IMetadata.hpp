@@ -3,6 +3,9 @@
 #include "../../Serialization/ISerialize.hpp"
 namespace MultiStation {
 
+#define DECLARE_METADATA_TYPE(Type) \
+	static const char* GetType() noexcept { return #Type; }
+
 	// each one inherit from here should implement a static method called GetType
 	// otherwise registration doesn't work
 	class IMetadata   {
@@ -18,6 +21,8 @@ namespace MultiStation {
 		virtual bool Serialize(IArchiveWriter& writer) noexcept = 0;
 
 		virtual bool Deserialize(IArchiveReader& reader) noexcept = 0;
+
+		DECLARE_METADATA_TYPE(IMetadata);
 
 	protected:
 		std::string type;

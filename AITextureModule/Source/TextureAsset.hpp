@@ -17,6 +17,10 @@ namespace MultiStation {
         uint32_t Width() const noexcept { return m_width; }
         uint32_t Height() const noexcept { return m_height; }
         const std::vector<uint8_t>& Pixels() const noexcept { return m_pixels; }
+        const std::string& GetExt(void) const noexcept override {
+            static const std::string extension = "aitex";
+            return extension;
+        }
     private:
         uint32_t m_width = 0, m_height = 0;
         std::vector<uint8_t> m_pixels;

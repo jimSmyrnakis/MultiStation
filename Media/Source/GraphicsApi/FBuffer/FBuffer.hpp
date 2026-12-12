@@ -25,9 +25,9 @@ namespace MultiStation{
             ~FBuffer(void);
 
             FBuffer(const FBuffer& copy)            = delete;
-            FBuffer(FBuffer&& move)                 = delete;
+            FBuffer(FBuffer&& move)                 = default;
             FBuffer& operator=(const FBuffer& copy) = delete;
-            FBuffer& operator=(FBuffer&& move)      = delete;
+            FBuffer& operator=(FBuffer&& move)      = default;
 
             
             uint32_t GetId(void) const;

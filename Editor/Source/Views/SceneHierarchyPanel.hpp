@@ -9,7 +9,8 @@ namespace MultiStation {
 		None,
 		CreateRootEntity,
 		CreateChildEntity,
-		RemoveEntity
+		RemoveEntity , 
+		ActivateScene
 	};
 
 	class SceneHierarchyPanel : public IDrawable {
@@ -26,6 +27,10 @@ namespace MultiStation {
 
 		void SetActionDropEntity(std::function<void(EntID* entity)> callback);
 
+		void SetOnActiveSceneChanged(std::function<void(UUID active_scene)> callback);
+
+		void SetActionCreateScene(std::function<void()> callback);
+
 		EntID GetSelectedEntity() const noexcept;
 		
 		SceneHierarchyAction GetLastAction() const noexcept;
@@ -33,6 +38,14 @@ namespace MultiStation {
 	private:
 		
 		void DrawEntityNode(Scene& scene, EntID entity) noexcept;
+
+		void DrawInactiveScene(Scene& scene) noexcept;
+
+		void DrawActiveScene(void) noexcept;
+
+		void DrawContextMenu(void) noexcept;
+
+		void DrawAddSceneButton(void) noexcept;
 
 	private:
 		EngineContext* m_EngineContext = nullptr;
@@ -42,8 +55,11 @@ namespace MultiStation {
 		SceneHierarchyAction m_LastAction =
 			SceneHierarchyAction::None;
 
+
+		std::function<void(UUID active_scene)>               m_OnActiveSceneChanged;
 		std::function<void()>				m_ActionRightClick;
 		std::function<void()>				m_ActionLeftClick;
 		std::function<void(EntID* entity)>	m_ActionDropEnt;
+		std::function<void()>				m_ActionCreateScene;
 	};
 }

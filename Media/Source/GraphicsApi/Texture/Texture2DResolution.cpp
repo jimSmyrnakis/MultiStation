@@ -37,7 +37,7 @@ namespace MultiStation{
     }
 
     uint32_t                   Texture2DResolution::GetWidth (void) const{
-        MS_ASSERT(!m_BadW , "Width has set to the maximum value ");
+        //MS_ASSERT(!m_BadW , "Width has set to the maximum value ");
         return m_Width;
     }
     uint32_t                   Texture2DResolution::GetHeight(void) const{

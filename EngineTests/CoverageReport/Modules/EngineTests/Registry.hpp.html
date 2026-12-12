@@ -346,7 +346,7 @@ namespace MultiStation {
 		 * noexcept policy; they are not reported by returning 0.
 		 */
 		template&lt;typename T&gt;
-		CompID RegisterComponent(void) noexcept ;
+		static CompID RegisterComponent(void) noexcept ;
 
 
 		/**
@@ -355,7 +355,7 @@ namespace MultiStation {
 		 * @returns true if registered, false otherwise.
 		 */
 		template&lt;typename T&gt;
-		bool HasRegisterComponent(void) const noexcept ;
+		static bool HasRegisterComponent(void) noexcept ;
 
 		
 
@@ -372,7 +372,9 @@ namespace MultiStation {
 		 * Views of affected entity signatures may also be invalidated or have changed contents.
 		 */
 		template&lt;typename T&gt;
-		CompID UnregisterComponent(void) noexcept ;
+		static CompID UnregisterComponent(void) noexcept ;
+
+
 
 	public: // ECSRegistry Registration methods - Non Templated
 
@@ -382,7 +384,9 @@ namespace MultiStation {
 		 * @param component The component ID
 		 * @returns true if registered false otherwise .
 		 */
-		bool HasRegister(CompID component) const noexcept ;
+		static bool HasRegister(CompID component) noexcept ;
+
+		static std::span&lt;const CompID&gt; GetRegisteredComponents(void) noexcept;
 
 	private:
 		ECSStorage* m_storage;
@@ -639,7 +643,7 @@ namespace MultiStation {
 	}</span>
 
 	template&lt;typename T&gt;
-<span style = "background-color:#dfd">	bool ECSRegistry::HasRegisterComponent(void) const noexcept {
+<span style = "background-color:#dfd">	bool ECSRegistry::HasRegisterComponent(void) noexcept {
 		return CentralStorageManager::HasRegister&lt;T&gt;();
 	}</span>
 
